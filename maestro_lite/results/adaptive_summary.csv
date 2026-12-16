@@ -1,0 +1,5 @@
+op_type,layers,best_runtime_dataflow,static_best_runtime,static_best_dataflow_for_runtime,adaptive_runtime,best_energy_dataflow,static_best_energy,static_best_dataflow_for_energy,adaptive_energy
+early,"early_r50c1,early_vgg16_c1",X-P,85444.75,X-P,1474873.0,X-P,3.8434324239900044,X-P,3.8434324239900044
+late,late_vgg16_c11,X-P,85444.75,X-P,38174740.5,X-P,3.8434324239900044,X-P,5.604253472222222
+pointwise,pointwise_1x1,C-P,85444.75,X-P,8431627.125,C-P,3.8434324239900044,X-P,10.230420918367347
+depthwise,depthwise_3x3,X-P,85444.75,X-P,85444.75,X-P,3.8434324239900044,X-P,4.62995041322314

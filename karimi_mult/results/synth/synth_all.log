@@ -1,0 +1,65 @@
+=== SYNTH dadda_exact (mult_dadda_exact_8) ===
+ACTIVITY_CMD_FAILED: invalid command name "set_switching_activity"
+POWER_REPORT_OK activity=0
+SYNTH_DONE TOP=mult_dadda_exact_8
+=== SYNTH d1 (mult_apx_d1) ===
+ACTIVITY_CMD_FAILED: invalid command name "set_switching_activity"
+POWER_REPORT_OK activity=0
+SYNTH_DONE TOP=mult_apx_d1
+=== SYNTH d2 (mult_apx_d2) ===
+ACTIVITY_CMD_FAILED: invalid command name "set_switching_activity"
+POWER_REPORT_OK activity=0
+SYNTH_DONE TOP=mult_apx_d2
+=== SYNTH f8a (mult_apx_f8a) ===
+ACTIVITY_CMD_FAILED: invalid command name "set_switching_activity"
+POWER_REPORT_OK activity=0
+SYNTH_DONE TOP=mult_apx_f8a
+=== SYNTH f8b (mult_apx_f8b) ===
+ACTIVITY_CMD_FAILED: invalid command name "set_switching_activity"
+POWER_REPORT_OK activity=0
+SYNTH_DONE TOP=mult_apx_f8b
+=== SYNTH f8c (mult_apx_f8c) ===
+ACTIVITY_CMD_FAILED: invalid command name "set_switching_activity"
+POWER_REPORT_OK activity=0
+SYNTH_DONE TOP=mult_apx_f8c
+=== SYNTH f8e (mult_apx_f8e) ===
+ACTIVITY_CMD_FAILED: invalid command name "set_switching_activity"
+POWER_REPORT_OK activity=0
+SYNTH_DONE TOP=mult_apx_f8e
+=== SYNTH f8f (mult_apx_f8f) ===
+ACTIVITY_CMD_FAILED: invalid command name "set_switching_activity"
+POWER_REPORT_OK activity=0
+SYNTH_DONE TOP=mult_apx_f8f
+=== SYNTH f8g (mult_apx_f8g) ===
+ACTIVITY_CMD_FAILED: invalid command name "set_switching_activity"
+POWER_REPORT_OK activity=0
+SYNTH_DONE TOP=mult_apx_f8g
+=== SYNTH f10a (mult_apx_f10a) ===
+ACTIVITY_CMD_FAILED: invalid command name "set_switching_activity"
+POWER_REPORT_OK activity=0
+SYNTH_DONE TOP=mult_apx_f10a
+=== SYNTH f10b (mult_apx_f10b) ===
+ACTIVITY_CMD_FAILED: invalid command name "set_switching_activity"
+POWER_REPORT_OK activity=0
+SYNTH_DONE TOP=mult_apx_f10b
+=== SYNTH f10c (mult_apx_f10c) ===
+ACTIVITY_CMD_FAILED: invalid command name "set_switching_activity"
+POWER_REPORT_OK activity=0
+SYNTH_DONE TOP=mult_apx_f10c
+=== SYNTH f10d (mult_apx_f10d) ===
+ACTIVITY_CMD_FAILED: invalid command name "set_switching_activity"
+POWER_REPORT_OK activity=0
+SYNTH_DONE TOP=mult_apx_f10d
+=== SYNTH f10e (mult_apx_f10e) ===
+ACTIVITY_CMD_FAILED: invalid command name "set_switching_activity"
+POWER_REPORT_OK activity=0
+SYNTH_DONE TOP=mult_apx_f10e
+=== SYNTH f10g (mult_apx_f10g) ===
+ACTIVITY_CMD_FAILED: invalid command name "set_switching_activity"
+POWER_REPORT_OK activity=0
+SYNTH_DONE TOP=mult_apx_f10g
+=== SYNTH cell_comp332 (comp_3_3_2) ===
+ACTIVITY_CMD_FAILED: invalid command name "set_switching_activity"
+POWER_REPORT_OK activity=0
+SYNTH_DONE TOP=comp_3_3_2
+ALL_SYNTH_DONE

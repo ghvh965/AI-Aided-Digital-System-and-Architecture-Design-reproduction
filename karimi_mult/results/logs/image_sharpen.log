@@ -1,0 +1,92 @@
+$ C:\Python314\python.exe C:\Users\DELL\Documents\Qoder\2026-12-16\paper-review-repro\karimi_mult\model/image_sharpen.py
+
+images: {'astronaut': (284, 384, 3), 'coffee': (284, 384, 3), 'chelsea': (284, 384, 3), 'rocket': (284, 384, 3), 'stereo_motorcycle': (284, 384, 3), 'hubble_deep_field': (284, 384, 3)}
+unique source images: 6 / 6 {'astronaut': 'a8c429c18afa', 'coffee': '0ce2b51640b9', 'chelsea': '416b729128bf', 'rocket': '3d4435cc7457', 'stereo_motorcycle': 'ca829467c1d4', 'hubble_deep_field': '9a3ea9548188'}
+variant          PSNR mean SSIM mean   kW-MED
+mult_apx_d1          29.95    0.9686   165.42
+mult_apx_d2          24.19    0.9273   237.89
+mult_apx_f10a        29.92    0.9685   165.85
+mult_apx_f10b        29.78    0.9680   166.95
+mult_apx_f10c        29.42    0.9668   170.42
+mult_apx_f10d        28.46    0.9624   179.99
+mult_apx_f10e        26.82    0.9514   199.82
+mult_apx_f10g        20.99    0.8829   318.77
+mult_apx_f8a         26.83    0.9567   313.11
+mult_apx_f8b         26.86    0.9555   311.12
+mult_apx_f8c         27.01    0.9513   167.41
+mult_apx_f8e         25.51    0.9400   232.81
+mult_apx_f8f         25.24    0.9349   230.83
+mult_apx_f8g         24.63    0.9292   279.44
+sensitivity: {
+ "mult_apx_d1": {
+  "PSNR_mean_floor": 29.73721879854477,
+  "SSIM_mean_floor": 0.9679914284082233
+ },
+ "mult_apx_d2": {
+  "PSNR_mean_floor": 24.072092429201746,
+  "SSIM_mean_floor": 0.9262735213583452
+ },
+ "exact_pipeline_floor_vs_round": {
+  "PSNR_mean": 49.746229312393496,
+  "SSIM_mean": 0.9969403488230616
+ }
+}
+bias: {
+ "mult_apx_d1_b0": {
+  "b": 0,
+  "MED": 353.703,
+  "ER_pct": 66.954,
+  "mean_signed_error": 353.703,
+  "PSNR_mean_no_compensation": 29.947,
+  "SSIM_mean_no_compensation": 0.969,
+  "PSNR_mean_dc_compensated": 29.947,
+  "SSIM_mean_dc_compensated": 0.969
+ },
+ "mult_apx_d1_b256": {
+  "b": 256,
+  "MED": 319.731,
+  "ER_pct": 86.545,
+  "mean_signed_error": 97.703,
+  "PSNR_mean_no_compensation": 21.087,
+  "SSIM_mean_no_compensation": 0.724,
+  "PSNR_mean_dc_compensated": 29.947,
+  "SSIM_mean_dc_compensated": 0.969
+ },
+ "mult_apx_d2_b0": {
+  "b": 0,
+  "MED": 428.531,
+  "ER_pct": 94.446,
+  "mean_signed_error": 428.531,
+  "PSNR_mean_no_compensation": 24.192,
+  "SSIM_mean_no_compensation": 0.927,
+  "PSNR_mean_dc_compensated": 24.192,
+  "SSIM_mean_dc_compensated": 0.927
+ },
+ "mult_apx_d2_b240": {
+  "b": 240,
+  "MED": 321.618,
+  "ER_pct": 100.0,
+  "mean_signed_error": 188.531,
+  "PSNR_mean_no_compensation": 24.177,
+  "SSIM_mean_no_compensation": 0.792,
+  "PSNR_mean_dc_compensated": 24.192,
+  "SSIM_mean_dc_compensated": 0.927
+ },
+ "mult_apx_d2_b256": {
+  "b": 256,
+  "MED": 321.659,
+  "ER_pct": 99.646,
+  "mean_signed_error": 172.531,
+  "PSNR_mean_no_compensation": 23.393,
+  "SSIM_mean_no_compensation": 0.777,
+  "PSNR_mean_dc_compensated": 24.192,
+  "SSIM_mean_dc_compensated": 0.927
+ }
+}
+D1 per-image PSNR: {'astronaut': 26.63, 'coffee': 27.72, 'chelsea': 27.46, 'rocket': 30.26, 'stereo_motorcycle': 27.56, 'hubble_deep_field': 40.07}
+D1 per-image SSIM: {'astronaut': 0.9558, 'coffee': 0.963, 'chelsea': 0.9589, 'rocket': 0.9692, 'stereo_motorcycle': 0.9723, 'hubble_deep_field': 0.9924}
+D2 per-image PSNR: {'astronaut': 22.6, 'coffee': 23.39, 'chelsea': 22.97, 'rocket': 24.83, 'stereo_motorcycle': 23.02, 'hubble_deep_field': 28.35}
+D2 per-image SSIM: {'astronaut': 0.9201, 'coffee': 0.9153, 'chelsea': 0.9429, 'rocket': 0.9401, 'stereo_motorcycle': 0.9503, 'hubble_deep_field': 0.8949}
+image_sharpen.py done
+
+[stderr]

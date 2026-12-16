@@ -1,0 +1,1167 @@
+{
+  "paper": "Karimi, Mirzaee, Fakeri-Tabrizi, Roohi, 'Design and evaluation of ultra-fast 8-bit approximate multipliers using novel multicolumn inexact compressors', Int. J. Circuit Theory Appl. 51(7):3454-3479, 2023 (arXiv:2107.11881)",
+  "golden_gate": {
+    "compressor_table1": {
+      "rows": 32,
+      "wrong_patterns": "48/128",
+      "wrong_fraction": 0.375,
+      "mean_abs_ED": "104/128 = 13/16 = 0.8125",
+      "max_error": 10,
+      "NEDC": "13/160 = 0.08125",
+      "all_errors_underestimates": true,
+      "ED_values": {
+        "2": 44,
+        "4": 4
+      },
+      "matches_paper_table1": true
+    },
+    "compressor_table6": {
+      "all_match": true,
+      "compressors": [
+        {
+          "name": "3,3:2",
+          "NEDC_ours": "13/160",
+          "NEDC_float": 0.08125,
+          "paper": 0.08125,
+          "wrong": "48/128",
+          "all_underestimate": true
+        },
+        {
+          "name": "3,3:2 (Without Cin)",
+          "NEDC_ours": "1/18",
+          "NEDC_float": 0.05555555555555555,
+          "paper": 0.0555,
+          "wrong": "16/64",
+          "all_underestimate": true
+        },
+        {
+          "name": "3,2:2 (Without Cin)",
+          "NEDC_ours": "1/32",
+          "NEDC_float": 0.03125,
+          "paper": 0.03125,
+          "wrong": "4/32",
+          "all_underestimate": true
+        },
+        {
+          "name": "2,3:2",
+          "NEDC_ours": "13/128",
+          "NEDC_float": 0.1015625,
+          "paper": 0.10156,
+          "wrong": "24/64",
+          "all_underestimate": true
+        },
+        {
+          "name": "2,2:2",
+          "NEDC_ours": "1/14",
+          "NEDC_float": 0.07142857142857142,
+          "paper": 0.07143,
+          "wrong": "8/32",
+          "all_underestimate": true
+        },
+        {
+          "name": "1,3:2",
+          "NEDC_ours": "13/96",
+          "NEDC_float": 0.13541666666666666,
+          "paper": 0.13542,
+          "wrong": "12/32",
+          "all_underestimate": true
+        },
+        {
+          "name": "1,2:2",
+          "NEDC_ours": "1/10",
+          "NEDC_float": 0.1,
+          "paper": 0.1,
+          "wrong": "4/16",
+          "all_underestimate": true
+        },
+        {
+          "name": "1,2:2 (Without Cin)",
+          "NEDC_ours": "1/16",
+          "NEDC_float": 0.0625,
+          "paper": 0.0625,
+          "wrong": "1/8",
+          "all_underestimate": true
+        }
+      ],
+      "note": "paper prints 0.0555 for 3,3:2 Without Cin; exact value is 1/18=0.055556 (rounding)"
+    },
+    "multiplier_table4": {
+      "paper": {
+        "D1": {
+          "MED": 297.9,
+          "NED": 0.00458,
+          "ER": 66.9
+        },
+        "D2": {
+          "MED": 409.7,
+          "NED": 0.0063,
+          "ER": 94.5
+        },
+        "Dadda": {
+          "delay_ns": 1.26,
+          "area_um2": 1040,
+          "power_uW": 582.33
+        },
+        "D1_hw": {
+          "delay_ns": 0.85,
+          "area_um2": 786,
+          "power_uW": 373.9,
+          "PDAP": 249.82,
+          "PDAEP": 74.43
+        },
+        "D2_hw": {
+          "delay_ns": 0.8,
+          "area_um2": 492,
+          "power_uW": 229.31,
+          "PDAP": 90.22,
+          "PDAEP": 36.96
+        }
+      },
+      "ours_row_order_PP_assignment": {
+        "D1": {
+          "MED": 353.703125,
+          "NED": 0.005439494425221069,
+          "ER": 66.95404052734375,
+          "MaxED": 4240
+        },
+        "D2": {
+          "MED": 428.53125,
+          "NED": 0.0065902537485582465,
+          "ER": 94.44580078125,
+          "MaxED": 4226
+        }
+      },
+      "status": {
+        "D1_ER": "MATCH (66.954% vs 66.9%)",
+        "D2_ER": "MATCH (94.446% vs 94.5%)",
+        "D1_MED": "MISMATCH (+18.7%: 353.70 vs 297.9); NED 5.44e-3 vs 4.58e-3",
+        "D2_MED": "MISMATCH (+4.6%: 428.53 vs 409.7); NED 6.59e-3 vs 6.30e-3",
+        "D1_NED": "MISMATCH (5.44e-3 vs 4.58e-3)",
+        "D2_NED": "MISMATCH (6.59e-3 vs 6.30e-3)",
+        "exact_match": false,
+        "all_errors_underestimates": true,
+        "overestimates_D1_D2": [
+          0,
+          0
+        ]
+      },
+      "debug_evidence": {
+        "file": "results/golden_gate_debug.json",
+        "summary": "figure-decoded netlists verified dot-by-dot; 8192 per-column PP orientation masks (D1 ER range 61.86-66.95%), 1024 Cin-cascade variants, 140 single swaps + 19460 ordered two-swap pair products (9534 unique two-swap assignments, 9675 unique assignments incl. identity/singles), 60 seeded random permutations, stage-2 cascade on/off all explored; no explored assignment matches the paper's D1 MED together with ER (closest to paper MED=297.9: MED 297.840 with ER 65.096%; best MED among ER-matching swaps: 337.859); D1/D2 MED are 0.9991-correlated across the 60 random assignments while the paper's D1->D2 MED gap (111.8) exceeds the 74.78-79.42 range of those samples. No asymmetric box port-swap search is implemented.",
+        "checks": {
+          "orientation_masks_n": 8192,
+          "orientation_masks_D1_ER_range": [
+            61.86370849609375,
+            66.95404052734375
+          ],
+          "single_swaps_n": 140,
+          "two_swap_unique_assignments": 9534,
+          "two_swap_min_MED_given_ER_within_0.06_of_66.9": 337.859375,
+          "two_swap_closest_to_paper_MED_297.9": {
+            "MED": 297.83984375,
+            "ER": 65.09552001953125,
+            "swaps": [
+              [
+                7,
+                1,
+                2
+              ],
+              [
+                10,
+                0,
+                4
+              ]
+            ]
+          },
+          "random_permutations_D1_ER_range": [
+            62.50762939453125,
+            65.234375
+          ],
+          "random_permutations_D2_minus_D1_MED_range": [
+            74.78125,
+            79.41796875
+          ],
+          "port_swap_search_implemented": false
+        }
+      }
+    },
+    "rtl_simulation": {
+      "xrun_all_variants_bit_exact": true,
+      "vcs_dadda_d1_d2_bit_exact": true,
+      "variants": [
+        "mult_apx_d1",
+        "mult_apx_d2",
+        "mult_dadda_exact_8",
+        "mult_apx_f8a",
+        "mult_apx_f8b",
+        "mult_apx_f8c",
+        "mult_apx_f8e",
+        "mult_apx_f8f",
+        "mult_apx_f8g",
+        "mult_apx_f10a",
+        "mult_apx_f10b",
+        "mult_apx_f10c",
+        "mult_apx_f10d",
+        "mult_apx_f10e",
+        "mult_apx_f10g"
+      ],
+      "dadda_exact_passes_65536": true,
+      "evidence": [
+        "results/rtl_sim/compare_xrun.json",
+        "results/rtl_sim/compare_vcs.json",
+        "results/rtl_sim/logs/",
+        "results/rtl_sim/manifest.json"
+      ]
+    }
+  },
+  "sweeps": {
+    "fig8_checks": {
+      "PDAEP_min_at_4_components": true,
+      "PDAEP_argmin_n_precise": 4,
+      "PDAEP_values_ours_paper_scaled": [
+        12.888168791767075,
+        8.186258427262127,
+        5.208384846788969,
+        3.9663961382049706,
+        4.4666607290692415,
+        4.15464207824932,
+        4.016721419288403
+      ],
+      "paper_PDAEP_fig9": [
+        235.0,
+        143.0,
+        97.0,
+        74.43,
+        94.0,
+        90.0,
+        88.0
+      ],
+      "MED_step_at_5_components": true,
+      "MED_ratio_5_over_4": 1.4161549675310332,
+      "MED_values": [
+        1130.2421875,
+        727.96875,
+        459.3359375,
+        353.703125,
+        500.8984375,
+        470.4609375,
+        451.55859375
+      ],
+      "delay_drop_at_5_components_ns": 0.20699999999999996,
+      "comment": "The 5-component variant (8e) replaces the 6-cell ripple-carry adder by a 4-cell adder and drops I4; MED rises from 353.7 to 500.9 (+41.6%) while the critical-path delay falls from 1.121 to 0.914 ns, reproducing the paper's 'sudden increase in MED for the fifth multiplier' and the PDAEP minimum at 4 components (Design #1)."
+    },
+    "fig10_checks": {
+      "MED_strictly_increasing": true,
+      "MED_values": [
+        354.078125,
+        355.296875,
+        358.7734375,
+        366.734375,
+        385.94921875,
+        428.53125,
+        544.5
+      ],
+      "MED_ratios_vs_D1": [
+        1.0,
+        1.0034420369798331,
+        1.0132606681082035,
+        1.035744230175191,
+        1.0900114734565995,
+        1.2102731565244251,
+        1.5377962137593222
+      ],
+      "paper_MED_fig11": [
+        300.2,
+        306.2,
+        315.0,
+        330.9,
+        355.8,
+        409.7,
+        509.0
+      ],
+      "paper_MED_over_ours_ratio": [
+        0.8478354882838356,
+        0.8618145037160825,
+        0.8779914204211398,
+        0.9022879297856929,
+        0.9218829387771627,
+        0.9560562969445052,
+        0.9348025711662076
+      ],
+      "PDAP_strictly_decreasing": true,
+      "PDAP_values_ours_paper_scaled": [
+        10.7676914257773,
+        10.079660724687901,
+        8.862330586233,
+        7.451386689698401,
+        5.963046658016001,
+        4.15805175456,
+        2.367964295648
+      ],
+      "PDAEP_values_ours_paper_scaled": [
+        3.8126039906178035,
+        3.5812719565418467,
+        3.1795688086842038,
+        2.732679640529862,
+        2.3014331990310737,
+        1.7818551159462899,
+        1.2893565589803362
+      ],
+      "PDAEP_argmin_k": 7,
+      "paper_PDAEP": {
+        "D1_k0": 74.43,
+        "D2_k6": 36.96
+      },
+      "comment": "MED is strictly increasing with the number of truncated columns (matches Fig. 11) and PDAP strictly decreasing (matches).  Our D2 (k=6) is 1.21x D1 in MED (paper: 1.375x).  Our overall D2/D1 PDAP ratio (0.371) is slightly above the paper's (0.361), so PDAP does not fall faster overall; the reason PDAEP (=PDAP*MED) keeps decreasing up to k=7 in our flow is that from k=6 to k=7 our PDAP drops x0.57 while MED rises only x1.27.  The paper selected D2 (k=6) based on the Fig. 11 MED/PDAP crossing between 5 and 6."
+    },
+    "fig8_table": [
+      {
+        "fig": "8(a)",
+        "n_precise": 1,
+        "variant": "mult_apx_f8a",
+        "MED": 1130.2421875,
+        "NED": 0.017381656093810073,
+        "ER_pct": 71.11663818359375,
+        "MaxED": 10404,
+        "area_um2": 389.247,
+        "cell_count": 205,
+        "delay_ns": 1.128,
+        "dyn_uW": 25.9528,
+        "leak_uW": 0.0179517,
+        "PDP_fJ": 29.295062399999996,
+        "PDAP_paper_x1e-30": 11.403015154012799,
+        "PDAEP_paper_x1e-33": 12.888168791767075,
+        "paper_PDAEP_x1e-33": 235.0
+      },
+      {
+        "fig": "8(b)",
+        "n_precise": 2,
+        "variant": "mult_apx_f8b",
+        "MED": 727.96875,
+        "NED": 0.011195213379469434,
+        "ER_pct": 70.0775146484375,
+        "MaxED": 9348,
+        "area_um2": 393.693,
+        "cell_count": 203,
+        "delay_ns": 1.109,
+        "dyn_uW": 25.7383,
+        "leak_uW": 0.0180921,
+        "PDP_fJ": 28.5637367,
+        "PDAP_paper_x1e-30": 11.245343192633099,
+        "PDAEP_paper_x1e-33": 8.186258427262127,
+        "paper_PDAEP_x1e-33": 143.0
+      },
+      {
+        "fig": "8(c)",
+        "n_precise": 3,
+        "variant": "mult_apx_f8c",
+        "MED": 459.3359375,
+        "NED": 0.007063989811610919,
+        "ER_pct": 68.7469482421875,
+        "MaxED": 4644,
+        "area_um2": 390.496,
+        "cell_count": 197,
+        "delay_ns": 1.126,
+        "dyn_uW": 25.7701,
+        "leak_uW": 0.0178277,
+        "PDP_fJ": 29.037287999999997,
+        "PDAP_paper_x1e-30": 11.338944814847999,
+        "PDAEP_paper_x1e-33": 5.208384846788969,
+        "paper_PDAEP_x1e-33": 97.0
+      },
+      {
+        "fig": "8(d)",
+        "n_precise": 4,
+        "variant": "mult_apx_d1",
+        "MED": 353.703125,
+        "NED": 0.005439494425221069,
+        "ER_pct": 66.95404052734375,
+        "MaxED": 4240,
+        "area_um2": 392.907,
+        "cell_count": 193,
+        "delay_ns": 1.121,
+        "dyn_uW": 25.4424,
+        "leak_uW": 0.0178175,
+        "PDP_fJ": 28.5408842,
+        "PDAP_paper_x1e-30": 11.2139131883694,
+        "PDAEP_paper_x1e-33": 3.9663961382049706,
+        "paper_PDAEP_x1e-33": 74.43
+      },
+      {
+        "fig": "8(e)",
+        "n_precise": 5,
+        "variant": "mult_apx_f8e",
+        "MED": 500.8984375,
+        "NED": 0.007703167051134179,
+        "ER_pct": 70.38421630859375,
+        "MaxED": 3620,
+        "area_um2": 391.505,
+        "cell_count": 192,
+        "delay_ns": 0.914,
+        "dyn_uW": 24.9024,
+        "leak_uW": 0.017625699999999998,
+        "PDP_fJ": 22.776971399999997,
+        "PDAP_paper_x1e-30": 8.917298187956998,
+        "PDAEP_paper_x1e-33": 4.4666607290692415,
+        "paper_PDAEP_x1e-33": 94.0
+      },
+      {
+        "fig": "8(f)",
+        "n_precise": 6,
+        "variant": "mult_apx_f8f",
+        "MED": 470.4609375,
+        "NED": 0.00723507785467128,
+        "ER_pct": 69.00177001953125,
+        "MaxED": 4228,
+        "area_um2": 394.001,
+        "cell_count": 191,
+        "delay_ns": 0.915,
+        "dyn_uW": 24.478099999999998,
+        "leak_uW": 0.0176959,
+        "PDP_fJ": 22.413657,
+        "PDAP_paper_x1e-30": 8.831003271657,
+        "PDAEP_paper_x1e-33": 4.15464207824932,
+        "paper_PDAEP_x1e-33": 90.0
+      },
+      {
+        "fig": "8(g)",
+        "n_precise": 7,
+        "variant": "mult_apx_f8g",
+        "MED": 451.55859375,
+        "NED": 0.006944384371395617,
+        "ER_pct": 66.01715087890625,
+        "MaxED": 4132,
+        "area_um2": 393.3,
+        "cell_count": 187,
+        "delay_ns": 0.914,
+        "dyn_uW": 24.7274,
+        "leak_uW": 0.0175938,
+        "PDP_fJ": 22.616930000000004,
+        "PDAP_paper_x1e-30": 8.895238569000002,
+        "PDAEP_paper_x1e-33": 4.016721419288403,
+        "paper_PDAEP_x1e-33": 88.0
+      }
+    ],
+    "fig10_table": [
+      {
+        "fig": "10(a)",
+        "k_truncated": 1,
+        "variant": "mult_apx_f10a",
+        "MED": 354.078125,
+        "NED": 0.005445261437908497,
+        "ER_pct": 70.87860107421875,
+        "MaxED": 4240,
+        "area_um2": 384.699,
+        "cell_count": 187,
+        "delay_ns": 1.121,
+        "dyn_uW": 24.9512,
+        "leak_uW": 0.017405,
+        "PDP_fJ": 27.9899127,
+        "PDAP_paper_x1e-30": 10.7676914257773,
+        "PDAEP_paper_x1e-33": 3.8126039906178035,
+        "paper_MED_fig11": 300.2
+      },
+      {
+        "fig": "10(b)",
+        "k_truncated": 2,
+        "variant": "mult_apx_f10b",
+        "MED": 355.296875,
+        "NED": 0.005464004229142638,
+        "ER_pct": 76.27716064453125,
+        "MaxED": 4234,
+        "area_um2": 370.343,
+        "cell_count": 183,
+        "delay_ns": 1.121,
+        "dyn_uW": 24.2624,
+        "leak_uW": 0.0167963,
+        "PDP_fJ": 27.2170953,
+        "PDAP_paper_x1e-30": 10.079660724687901,
+        "PDAEP_paper_x1e-33": 3.5812719565418467,
+        "paper_MED_fig11": 306.2
+      },
+      {
+        "fig": "10(c)",
+        "k_truncated": 3,
+        "variant": "mult_apx_f10c",
+        "MED": 358.7734375,
+        "NED": 0.0055174692425990005,
+        "ER_pct": 81.8939208984375,
+        "MaxED": 4276,
+        "area_um2": 344.334,
+        "cell_count": 169,
+        "delay_ns": 1.121,
+        "dyn_uW": 22.9438,
+        "leak_uW": 0.015584299999999999,
+        "PDP_fJ": 25.737599499999998,
+        "PDAP_paper_x1e-30": 8.862330586233,
+        "PDAEP_paper_x1e-33": 3.1795688086842038,
+        "paper_MED_fig11": 315.0
+      },
+      {
+        "fig": "10(d)",
+        "k_truncated": 4,
+        "variant": "mult_apx_f10d",
+        "MED": 366.734375,
+        "NED": 0.005639898116109189,
+        "ER_pct": 87.06512451171875,
+        "MaxED": 4258,
+        "area_um2": 319.334,
+        "cell_count": 152,
+        "delay_ns": 1.108,
+        "dyn_uW": 21.045279999999998,
+        "leak_uW": 0.0144095,
+        "PDP_fJ": 23.3341476,
+        "PDAP_paper_x1e-30": 7.451386689698401,
+        "PDAEP_paper_x1e-33": 2.732679640529862,
+        "paper_MED_fig11": 330.9
+      },
+      {
+        "fig": "10(e)",
+        "k_truncated": 5,
+        "variant": "mult_apx_f10e",
+        "MED": 385.94921875,
+        "NED": 0.005935397443291042,
+        "ER_pct": 91.2261962890625,
+        "MaxED": 4226,
+        "area_um2": 284.758,
+        "cell_count": 129,
+        "delay_ns": 1.12,
+        "dyn_uW": 18.68427,
+        "leak_uW": 0.012794400000000001,
+        "PDP_fJ": 20.940752000000003,
+        "PDAP_paper_x1e-30": 5.963046658016001,
+        "PDAEP_paper_x1e-33": 2.3014331990310737,
+        "paper_MED_fig11": 355.8
+      },
+      {
+        "fig": "10(f)",
+        "k_truncated": 6,
+        "variant": "mult_apx_d2",
+        "MED": 428.53125,
+        "NED": 0.0065902537485582465,
+        "ER_pct": 94.44580078125,
+        "MaxED": 4226,
+        "area_um2": 243.35,
+        "cell_count": 108,
+        "delay_ns": 1.056,
+        "dyn_uW": 16.169690000000003,
+        "leak_uW": 0.010901,
+        "PDP_fJ": 17.0867136,
+        "PDAP_paper_x1e-30": 4.15805175456,
+        "PDAEP_paper_x1e-33": 1.7818551159462899,
+        "paper_MED_fig11": 409.7
+      },
+      {
+        "fig": "10(g)",
+        "k_truncated": 7,
+        "variant": "mult_apx_f10g",
+        "MED": 544.5,
+        "NED": 0.00837370242214533,
+        "ER_pct": 96.5576171875,
+        "MaxED": 4098,
+        "area_um2": 193.016,
+        "cell_count": 77,
+        "delay_ns": 0.98,
+        "dyn_uW": 12.51009,
+        "leak_uW": 0.00852773,
+        "PDP_fJ": 12.268228,
+        "PDAP_paper_x1e-30": 2.367964295648,
+        "PDAEP_paper_x1e-33": 1.2893565589803362,
+        "paper_MED_fig11": 509.0
+      }
+    ],
+    "files": [
+      "results/sweeps_fig8.csv",
+      "results/sweeps_fig10.csv",
+      "results/plots/fig8_sweep.png",
+      "results/plots/fig10_sweep.png"
+    ]
+  },
+  "synthesis": {
+    "dadda_exact": {
+      "cell_count": 136,
+      "area_um2": 443.369,
+      "delay_ns": 1.613,
+      "dyn_uW": 27.022,
+      "leak_uW": 0.0182538,
+      "total_uW": 27.0402,
+      "PDP_fJ": 43.6158426,
+      "PDAP_paper_x1e-30": 19.3379125177194,
+      "PDAP_SI_x1e-30": 19337912.5177194,
+      "MED": 0.0,
+      "PDAEP_paper_x1e-33": 0.0,
+      "delay_vs_dadda_pct": 0.0,
+      "area_vs_dadda_pct": 0.0,
+      "power_vs_dadda_pct": 0.0,
+      "PDP_vs_dadda_pct": 0.0,
+      "PDAP_vs_dadda_pct": 0.0
+    },
+    "d1": {
+      "cell_count": 193,
+      "area_um2": 392.907,
+      "delay_ns": 1.121,
+      "dyn_uW": 25.4424,
+      "leak_uW": 0.0178175,
+      "total_uW": 25.4602,
+      "PDP_fJ": 28.5408842,
+      "PDAP_paper_x1e-30": 11.2139131883694,
+      "PDAP_SI_x1e-30": 11213913.188369399,
+      "MED": 353.703125,
+      "PDAEP_paper_x1e-33": 3.9663961382049706,
+      "delay_vs_dadda_pct": -30.502169869807815,
+      "area_vs_dadda_pct": -11.381490361301772,
+      "power_vs_dadda_pct": -5.843152047691946,
+      "PDP_vs_dadda_pct": -34.56303375416161,
+      "PDAP_vs_dadda_pct": -42.01073576015999
+    },
+    "d2": {
+      "cell_count": 108,
+      "area_um2": 243.35,
+      "delay_ns": 1.056,
+      "dyn_uW": 16.169690000000003,
+      "leak_uW": 0.010901,
+      "total_uW": 16.1806,
+      "PDP_fJ": 17.0867136,
+      "PDAP_paper_x1e-30": 4.15805175456,
+      "PDAP_SI_x1e-30": 4158051.75456,
+      "MED": 428.53125,
+      "PDAEP_paper_x1e-33": 1.7818551159462899,
+      "delay_vs_dadda_pct": -34.531928084314934,
+      "area_vs_dadda_pct": -45.11343824218653,
+      "power_vs_dadda_pct": -40.16094555513643,
+      "PDP_vs_dadda_pct": -60.82452480237078,
+      "PDAP_vs_dadda_pct": -78.49792861173634
+    },
+    "ratios_vs_dadda_ours": {
+      "D1": {
+        "delay_vs_dadda_pct": -30.502169869807815,
+        "area_vs_dadda_pct": -11.381490361301772,
+        "power_vs_dadda_pct": -5.843152047691946,
+        "PDP_vs_dadda_pct": -34.56303375416161,
+        "PDAP_vs_dadda_pct": -42.01073576015999
+      },
+      "D2": {
+        "delay_vs_dadda_pct": -34.531928084314934,
+        "area_vs_dadda_pct": -45.11343824218653,
+        "power_vs_dadda_pct": -40.16094555513643,
+        "PDP_vs_dadda_pct": -60.82452480237078,
+        "PDAP_vs_dadda_pct": -78.49792861173634
+      }
+    },
+    "ratios_vs_dadda_paper": {
+      "D1": {
+        "delay_pct": -32.5,
+        "power_pct": -35.8,
+        "area_pct": -24.4
+      },
+      "D2": {
+        "delay_pct": -36.5,
+        "power_pct": -60.6,
+        "area_pct": -52.7
+      },
+      "paper_abs": {
+        "Dadda": {
+          "delay_ns": 1.26,
+          "area_um2": 1040,
+          "power_uW": 582.33
+        },
+        "D1": {
+          "delay_ns": 0.85,
+          "area_um2": 786,
+          "power_uW": 373.9
+        },
+        "D2": {
+          "delay_ns": 0.8,
+          "area_um2": 492,
+          "power_uW": 229.31
+        }
+      }
+    },
+    "flow": {
+      "tool": "Cadence Genus 19.17 (legacy UI, medium effort, syn_generic/syn_map/syn_opt)",
+      "library": "aiarch_lab2_2.lib (GPDK045 typical corner, 1.2 V, 25 C; derived from GPDK045 typical.lib)",
+      "constraints": "virtual clock 10 ns; input/output delay 0; input transition 0.1 ns; output load 0.01 pF; purely combinational",
+      "delay_metric": "report_timing 'Data Path' (ps) of worst input->output path, converted to ns",
+      "power_metric": "report_power after syn_opt with Genus vectorless default activity (no SAIF/VCD; set_switching_activity unavailable in Genus 19.1 legacy UI); dynamic power is therefore comparable across our designs but NOT to the paper's absolute values (paper states a 1 V supply, but toggle rate, frequency and wireload are not stated)",
+      "area_metric": "report_area Total Cell Area (um^2), physical-only cells excluded",
+      "scaling": "PDP[fJ]=(Pdyn+Pleak)[uW]*delay[ns]; PDAP_paper=PDP*area/1000 (paper normalization); PDAP_SI=PDP*area*1000; PDAEP_paper=PDAP_paper*MED/1000"
+    },
+    "standalone_comp_3_3_2": {
+      "cell_count": 11,
+      "area_um2": 24.983,
+      "delay_ns": 0.302,
+      "total_uW": 1.71276
+    }
+  },
+  "image_sharpening": {
+    "paper_table5_means": {
+      "D1": {
+        "PSNR": 28.29,
+        "SSIM": 0.946871
+      },
+      "D2": {
+        "PSNR": 22.47,
+        "SSIM": 0.892929
+      }
+    },
+    "ours_means_substitute_images": {
+      "D1": {
+        "PSNR": 29.94703970202747,
+        "SSIM": 0.9685793373181575
+      },
+      "D2": {
+        "PSNR": 24.191765849227835,
+        "SSIM": 0.9272764532480676
+      }
+    },
+    "ours_per_image": {
+      "D1": {
+        "astronaut": {
+          "PSNR": 26.627719434556244,
+          "SSIM": 0.9557665109921141
+        },
+        "coffee": {
+          "PSNR": 27.715359763070374,
+          "SSIM": 0.9629530767869389
+        },
+        "chelsea": {
+          "PSNR": 27.45758531622733,
+          "SSIM": 0.9588853836883541
+        },
+        "rocket": {
+          "PSNR": 30.255685329991834,
+          "SSIM": 0.9692225219162577
+        },
+        "stereo_motorcycle": {
+          "PSNR": 27.55580748373552,
+          "SSIM": 0.9722949136730766
+        },
+        "hubble_deep_field": {
+          "PSNR": 40.070080884583525,
+          "SSIM": 0.9923536168522036
+        }
+      },
+      "D2": {
+        "astronaut": {
+          "PSNR": 22.602783843792082,
+          "SSIM": 0.9200810977553936
+        },
+        "coffee": {
+          "PSNR": 23.38867317394229,
+          "SSIM": 0.9153335437729013
+        },
+        "chelsea": {
+          "PSNR": 22.965282216010323,
+          "SSIM": 0.9429100239419038
+        },
+        "rocket": {
+          "PSNR": 24.82710258626979,
+          "SSIM": 0.9401397008358462
+        },
+        "stereo_motorcycle": {
+          "PSNR": 23.01792012726079,
+          "SSIM": 0.9502675393143581
+        },
+        "hubble_deep_field": {
+          "PSNR": 28.348833148091728,
+          "SSIM": 0.8949268138680028
+        }
+      }
+    },
+    "all_variants_means": {
+      "mult_apx_d1": {
+        "PSNR": 29.94703970202747,
+        "SSIM": 0.9685793373181575
+      },
+      "mult_apx_d2": {
+        "PSNR": 24.191765849227835,
+        "SSIM": 0.9272764532480676
+      },
+      "mult_apx_f10a": {
+        "PSNR": 29.916577996674075,
+        "SSIM": 0.9684799777987684
+      },
+      "mult_apx_f10b": {
+        "PSNR": 29.776874812151124,
+        "SSIM": 0.9680179666418764
+      },
+      "mult_apx_f10c": {
+        "PSNR": 29.42141311137313,
+        "SSIM": 0.9667708381066963
+      },
+      "mult_apx_f10d": {
+        "PSNR": 28.462982970322596,
+        "SSIM": 0.9624188602140372
+      },
+      "mult_apx_f10e": {
+        "PSNR": 26.817964505402426,
+        "SSIM": 0.9513616947426001
+      },
+      "mult_apx_f10g": {
+        "PSNR": 20.991266049426603,
+        "SSIM": 0.8829079951663644
+      },
+      "mult_apx_f8a": {
+        "PSNR": 26.826197376371038,
+        "SSIM": 0.956678403639336
+      },
+      "mult_apx_f8b": {
+        "PSNR": 26.855898025961256,
+        "SSIM": 0.9555408448659369
+      },
+      "mult_apx_f8c": {
+        "PSNR": 27.009322905703794,
+        "SSIM": 0.9512962923959732
+      },
+      "mult_apx_f8e": {
+        "PSNR": 25.507475063020994,
+        "SSIM": 0.9399592937484117
+      },
+      "mult_apx_f8f": {
+        "PSNR": 25.244178251856386,
+        "SSIM": 0.9348667183063232
+      },
+      "mult_apx_f8g": {
+        "PSNR": 24.62943728618176,
+        "SSIM": 0.9292026893331519
+      }
+    },
+    "n_approximate_variants_in_image_metrics": 14,
+    "n_images": 6,
+    "unique_images": 6,
+    "images": [
+      "astronaut",
+      "coffee",
+      "chelsea",
+      "rocket",
+      "stereo_motorcycle",
+      "hubble_deep_field"
+    ],
+    "image_source_sha256": {
+      "astronaut": "a8c429c18afa7b0fd5673e598d73a21225d94c864a71bbb3885126fdecb41071",
+      "coffee": "0ce2b51640b9c95f19617f03eabf40c3f0368589cc1ee1190b70966165ac184f",
+      "chelsea": "416b729128bfb2c3d1eb69bf9b1734a796293abc17939267b2dc94f8a5784031",
+      "rocket": "3d4435cc745752b7f9724df88c6e18817de3ce7e3d2d71c55f85f7831e68f197",
+      "stereo_motorcycle": "ca829467c1d4f427da9c4862ba43829da6ac90afe1f75735e95dba9e3fd9620b",
+      "hubble_deep_field": "9a3ea9548188f81e63435188456e74de45a981ebeb791e265abe79a26d3b528b"
+    },
+    "sensitivity": {
+      "mult_apx_d1": {
+        "PSNR_mean_floor": 29.73721879854477,
+        "SSIM_mean_floor": 0.9679914284082233
+      },
+      "mult_apx_d2": {
+        "PSNR_mean_floor": 24.072092429201746,
+        "SSIM_mean_floor": 0.9262735213583452
+      },
+      "exact_pipeline_floor_vs_round": {
+        "PSNR_mean": 49.746229312393496,
+        "SSIM_mean": 0.9969403488230616
+      }
+    },
+    "pipeline": "edge-replicate pad 2; per-channel; B=clip(round_half_up(N/273),0,255); S=clip(round_half_up(I+1.5*(I-B)),0,255)",
+    "substitution_note": "Local Image Sharpness Database (sharpnessmapdb.zip) could not be downloaded (no internet); 6 pairwise-distinct scikit-image RGB images (astronaut, coffee, chelsea, rocket, stereo_motorcycle, hubble_deep_field) resized to 384x284 are used instead. skimage.data.cat() is byte-identical to skimage.data.chelsea(), so it is NOT used; image_sharpen.py asserts pairwise-distinct SHA-256 hashes of the 6 source and 6 resized images. Absolute PSNR/SSIM differ from Table 5; ordering D1>D2 and magnitude ranges agree.",
+    "files": [
+      "results/image_metrics.csv",
+      "results/image_metrics.json",
+      "results/plots/fig_image_psnr_ssim.png",
+      "results/plots/fig_image_sharpening_samples.png",
+      "results/images/"
+    ]
+  },
+  "new_findings": {
+    "bias_analysis": {
+      "all_variants_strictly_underestimate": true,
+      "D1_signed_error": {
+        "mean_signed_ed_exact_minus_approx": 353.703125,
+        "MED": 353.703125,
+        "ER_pct": 66.95404052734375,
+        "fraction_underestimate_pct": 66.95404052734375,
+        "fraction_overestimate_pct": 0.0,
+        "min_ed": 0,
+        "max_ed": 4240,
+        "std_ed": 500.5586310465882,
+        "mean_abs_error_when_nonzero": 528.2774903712482,
+        "bias_over_MED": 1.0,
+        "note": "ED = exact - approx >= 0 for every input pair of every variant (the compressor never overestimates). Table 1 of the paper prints ED with the opposite sign (inexact - exact)."
+      },
+      "D2_signed_error": {
+        "mean_signed_ed_exact_minus_approx": 428.53125,
+        "MED": 428.53125,
+        "ER_pct": 94.44580078125,
+        "fraction_underestimate_pct": 94.44580078125,
+        "fraction_overestimate_pct": 0.0,
+        "min_ed": 0,
+        "max_ed": 4226,
+        "std_ed": 502.16521710831137,
+        "mean_abs_error_when_nonzero": 453.7324544397053,
+        "bias_over_MED": 1.0,
+        "note": "ED = exact - approx >= 0 for every input pair of every variant (the compressor never overestimates). Table 1 of the paper prints ED with the opposite sign (inexact - exact)."
+      },
+      "constant_bias_correction": {
+        "D1": {
+          "b0": {
+            "MED": 353.703125,
+            "ER_pct": 66.95404052734375
+          },
+          "grid_best_b": 256,
+          "grid_best_MED": 319.7310791015625,
+          "grid_best_ER_pct": 86.5447998046875,
+          "MED_reduction_pct": 9.604677905641212,
+          "median_ED": 256,
+          "ER_at_median_b_pct": 86.5447998046875,
+          "mean_signed_at_median_b": 97.703125,
+          "fraction_overestimate_at_median_b_pct": 48.004150390625,
+          "comment": "A constant +b at the multiplier output costs at most one carry-propagate incrementer (or can be folded as constant bits into the final adder). MED improves up to 10-25%, but ER rises because exact results become off by b; in the blur application the 25 taps accumulate 25*b, which must be DC-compensated (then the sharpened output equals the uncorrected one)."
+        },
+        "D2": {
+          "b0": {
+            "MED": 428.53125,
+            "ER_pct": 94.44580078125
+          },
+          "grid_best_b": 248,
+          "grid_best_MED": 321.57037353515625,
+          "grid_best_ER_pct": 99.7283935546875,
+          "MED_reduction_pct": 24.95987783034347,
+          "median_ED": 246,
+          "ER_at_median_b_pct": 99.79400634765625,
+          "mean_signed_at_median_b": 182.53125,
+          "fraction_overestimate_at_median_b_pct": 49.81536865234375,
+          "comment": "A constant +b at the multiplier output costs at most one carry-propagate incrementer (or can be folded as constant bits into the final adder). MED improves up to 10-25%, but ER rises because exact results become off by b; in the blur application the 25 taps accumulate 25*b, which must be DC-compensated (then the sharpened output equals the uncorrected one)."
+        }
+      },
+      "image_bias_experiment": {
+        "mult_apx_d1_b0": {
+          "b": 0,
+          "MED": 353.703125,
+          "ER_pct": 66.95404052734375,
+          "mean_signed_error": 353.703125,
+          "PSNR_mean_no_compensation": 29.94703970202747,
+          "SSIM_mean_no_compensation": 0.9685793373181575,
+          "PSNR_mean_dc_compensated": 29.94703970202747,
+          "SSIM_mean_dc_compensated": 0.9685793373181575
+        },
+        "mult_apx_d1_b256": {
+          "b": 256,
+          "MED": 319.7310791015625,
+          "ER_pct": 86.5447998046875,
+          "mean_signed_error": 97.703125,
+          "PSNR_mean_no_compensation": 21.08736219655276,
+          "SSIM_mean_no_compensation": 0.7235169057122036,
+          "PSNR_mean_dc_compensated": 29.94703970202747,
+          "SSIM_mean_dc_compensated": 0.9685793373181575
+        },
+        "mult_apx_d2_b0": {
+          "b": 0,
+          "MED": 428.53125,
+          "ER_pct": 94.44580078125,
+          "mean_signed_error": 428.53125,
+          "PSNR_mean_no_compensation": 24.191765849227835,
+          "SSIM_mean_no_compensation": 0.9272764532480676,
+          "PSNR_mean_dc_compensated": 24.191765849227835,
+          "SSIM_mean_dc_compensated": 0.9272764532480676
+        },
+        "mult_apx_d2_b240": {
+          "b": 240,
+          "MED": 321.6175537109375,
+          "ER_pct": 100.0,
+          "mean_signed_error": 188.53125,
+          "PSNR_mean_no_compensation": 24.177053740939012,
+          "SSIM_mean_no_compensation": 0.7924366495694989,
+          "PSNR_mean_dc_compensated": 24.191765849227835,
+          "SSIM_mean_dc_compensated": 0.9272764532480676
+        },
+        "mult_apx_d2_b256": {
+          "b": 256,
+          "MED": 321.65869140625,
+          "ER_pct": 99.64599609375,
+          "mean_signed_error": 172.53125,
+          "PSNR_mean_no_compensation": 23.39280779046904,
+          "SSIM_mean_no_compensation": 0.7771854548011365,
+          "PSNR_mean_dc_compensated": 24.191765849227835,
+          "SSIM_mean_dc_compensated": 0.9272764532480676
+        }
+      },
+      "operand_profile": {
+        "mult_apx_d1": {
+          "max_1_15": {
+            "MED": 11.294117647058824,
+            "ER_pct": 27.450980392156865
+          },
+          "max_16_41": {
+            "MED": 46.15915119363395,
+            "ER_pct": 36.60477453580902
+          },
+          "max_42_63": {
+            "MED": 146.4253859348199,
+            "ER_pct": 65.43739279588337
+          },
+          "max_64_127": {
+            "MED": 187.125,
+            "ER_pct": 62.443033854166664
+          },
+          "max_128_255": {
+            "MED": 416.4010416666667,
+            "ER_pct": 69.29117838541666
+          },
+          "min_1_15": {
+            "MED": 151.02276094276095,
+            "ER_pct": 48.821548821548824
+          },
+          "min_16_41": {
+            "MED": 215.7824466282616,
+            "ER_pct": 58.62419518807184
+          },
+          "min_42_127": {
+            "MED": 361.44077247382023,
+            "ER_pct": 72.19502243982048
+          },
+          "min_128_255": {
+            "MED": 542.0625,
+            "ER_pct": 73.8525390625
+          },
+          "ratio_small_0_41_over_global_MED": 0.1161792690453101,
+          "mean_exact_product_small_0_41": 420.25,
+          "relative_error_small_0_41_pct": 9.778220231181903,
+          "relative_error_global_pct": 2.1757977700884275
+        },
+        "mult_apx_d2": {
+          "max_1_15": {
+            "MED": 52.705882352941174,
+            "ER_pct": 82.35294117647058
+          },
+          "max_16_41": {
+            "MED": 120.3023872679045,
+            "ER_pct": 91.37931034482759
+          },
+          "max_42_63": {
+            "MED": 238.74785591766724,
+            "ER_pct": 95.19725557461408
+          },
+          "max_64_127": {
+            "MED": 259.5,
+            "ER_pct": 94.07552083333334
+          },
+          "max_128_255": {
+            "MED": 491.2083333333333,
+            "ER_pct": 94.66145833333334
+          },
+          "min_1_15": {
+            "MED": 223.2630303030303,
+            "ER_pct": 94.37037037037037
+          },
+          "min_16_41": {
+            "MED": 298.6452050152491,
+            "ER_pct": 95.06099627245001
+          },
+          "min_42_127": {
+            "MED": 435.21528627770977,
+            "ER_pct": 95.44403644770841
+          },
+          "min_128_255": {
+            "MED": 616.5,
+            "ER_pct": 95.1904296875
+          },
+          "ratio_small_0_41_over_global_MED": 0.25777019770206633,
+          "mean_exact_product_small_0_41": 420.25,
+          "relative_error_small_0_41_pct": 26.28496966900978,
+          "relative_error_global_pct": 2.6361014994232987
+        }
+      }
+    },
+    "error_pattern_vs_image_quality": {
+      "n_variants": 14,
+      "variants_note": "14 approximate variants (D1, D2, 6 Fig. 8 + 6 Fig. 10); the exact Dadda baseline is the all-zero-error reference and is excluded from correlations.",
+      "feature_correlations_spearman_vs_PSNR": {
+        "MED": -0.6747252747252748,
+        "NED": -0.6747252747252748,
+        "ER_pct": -0.24835164835164836,
+        "MaxED": 0.585904505000135,
+        "MED_small_0_41": -0.06380641924868087,
+        "kernel_weighted_MED": -0.8241758241758241,
+        "corr_absED_product": 0.3406593406593406
+      },
+      "feature_correlations_p_PSNR": {
+        "MED": 0.008117706397553255,
+        "NED": 0.008117706397553255,
+        "ER_pct": 0.3919195389384575,
+        "MaxED": 0.02768362384435284,
+        "MED_small_0_41": 0.8284403401618445,
+        "kernel_weighted_MED": 0.00028870384974594377,
+        "corr_absED_product": 0.23331605103682382
+      },
+      "statistics_note": "Spearman n=14 approximate variants; p-values in feature_correlations. With n=14 the ranking between the two strongest features (kernel-weighted vs global MED) is not statistically tested; both are strong, negative, and significant at p<0.05.",
+      "examples": {
+        "f8a_vs_f8c": "f8a has 2.46x larger global MED than f8c (1130 vs 459) but its mean PSNR is only 0.18 dB lower (26.83 vs 27.01 dB): global MED strongly overstates the image-quality difference.",
+        "f8b_vs_f8g": "f8b MED 728 vs f8g 452, yet mean PSNR 26.86 vs 24.63 dB: lower MED can give worse images when the error pattern is concentrated on kernel-relevant values.",
+        "d1_vs_d2": "D1 and D2 differ 1.21x in global MED (354 vs 429) but 2.69x in MED over operands <=41 (41.1 vs 110.5) and 1.44x in kernel-weighted MED (165 vs 238), matching the PSNR gap 29.95 vs 24.19 dB."
+      },
+      "files": [
+        "results/bias_analysis.json",
+        "results/error_pattern_analysis.json",
+        "results/plots/fig_bias_correction.png",
+        "results/plots/fig_error_pattern_vs_psnr.png",
+        "results/plots/fig_heatmap_ED_D1_D2.png",
+        "results/ed_map_mult_apx_d1.npy",
+        "results/ed_map_mult_apx_d2.npy"
+      ]
+    }
+  },
+  "assumptions": [
+    "PP assignment of the paper's stylized triangle: row r of column c -> canonical pp_c{c}_{r-|c-7|} (A index ascending = standard array column order). The paper does not specify this mapping; it affects MED strongly (ER much less).",
+    "Design #2 I3' (3,3:2 @ (8,7) rows r2-4) has its Cin tied 0 (no carry arrow in Fig. 10(f)); verified as the only choice without overestimates. S4' stage-2 box Cin tied 0.",
+    "Exact 4:2 compressor in the MSB chain uses the standard convention (Cout weight 2^(k+1), feeds the Cin of the 4:2 at column k+1); exact chain verified value-preserving in Python.",
+    "Image sharpening pipeline choices: edge-replicate padding, per-channel 8-bit, B=clip(round_half_up(N/273),0,255), S=clip(round_half_up(I+1.5*(I-B)),0,255), PSNR/SSIM via skimage against exact-sharpened reference; 6 pairwise-distinct substitute images (scikit-image: astronaut, coffee, chelsea, rocket, stereo_motorcycle left view, hubble_deep_field) resized to 384x284; exact Dadda baseline is the reference, correlations use the 14 approximate variants.",
+    "Genus synthesis: GPDK045 typical corner 1.2 V (paper used Synopsys DC 45 nm 1 V), vectorless default-activity power, 10 ns virtual clock, 0 I/O delays. Ratios/rankings comparable; absolute values differ.",
+    "VCS/Xcelium exhaustive vectors (65536) match Python bit-exactly for all 15 variants; Python golden model is the reference."
+  ],
+  "limitations": [
+    "Paper Table 4 MED/NED for Design #1 and #2 could not be matched exactly: ER matches <=0.06 pp, MED is +18.7% (D1) and +4.6% (D2) with the figure-faithful row-order assignment. Extensive debugging (see results/golden_gate_debug.json) over all explored families (8192 orientation masks, 1024 Cin-cascade toggles, 140 single swaps + 9534 unique two-swap assignments, 60 random permutations, stage-2 cascade off) did not find any PP assignment or structural toggle reproducing both paper MED and ER; across the 60 explored random assignments the paper's D1->D2 MED gap (111.8) is well outside the observed 74.8-79.4 range. (An independent checker in research/karimi_golden_check.md found a D2-only witness wiring; the joint D1+D2 Table 4 pair remains unmatched in all explored families.) ER alone is not treated as validation of the assignment because ER spans ~6 pp across masks/permutations and the paper's ER values fall inside that range.",
+    "Fig. 8(a)-(c),(e)-(g) and Fig. 10(a)-(e),(g) bit-level netlists were decoded from the PDF vector primitives (dot rows, boxes, carry arrows); PP-to-dot assignment assumption applies to all.",
+    "No exact 6:2-compressor accurate baseline (reference [40]) implemented; not required for the golden gate.",
+    "Absolute synthesis numbers (area/power/delay) and all dynamic power numbers differ from paper's Synopsys DC flow (paper: 45 nm, 1 V supply; ours: GPDK045 typical 1.2 V); power uses Genus vectorless default activity because the paper does not state toggle rate/frequency/wireload and Genus 19.1 legacy UI has no set_switching_activity.",
+    "Image experiment uses 6 substitute images (original Local Image Sharpness Database unavailable offline); absolute PSNR/SSIM therefore differ from Table 5."
+  ],
+  "evidence_files": {
+    "compressor_truth_table": "results/../model/compressor_model.py output (regenerate with python model/compressor_model.py)",
+    "pdf_figure_decode": [
+      "results/fig_vector_decode.json",
+      "results/fig_structures.json",
+      "results/pdf_pages/"
+    ],
+    "rtl_sim": [
+      "results/rtl_sim/compare_xrun.json",
+      "results/rtl_sim/compare_vcs.json",
+      "results/rtl_sim/logs/",
+      "results/rtl_sim/dumps/",
+      "results/rtl_sim/golden/"
+    ],
+    "synth": [
+      "results/synth_summary.csv",
+      "results/synth_summary.json",
+      "results/synth/run_*/"
+    ],
+    "metrics": [
+      "results/metrics_all.json",
+      "results/ed_hist_d1_d2.csv",
+      "results/ed_map_mult_apx_d1.npy",
+      "results/ed_map_mult_apx_d2.npy"
+    ],
+    "sweeps": [
+      "results/sweeps.json",
+      "results/sweeps_fig8.csv",
+      "results/sweeps_fig10.csv"
+    ],
+    "image": [
+      "results/image_metrics.csv",
+      "results/image_metrics.json",
+      "results/images/"
+    ],
+    "bias": [
+      "results/bias_analysis.json",
+      "results/bias_correction.csv",
+      "results/error_pattern_analysis.json"
+    ],
+    "plots": "results/plots/"
+  }
+}

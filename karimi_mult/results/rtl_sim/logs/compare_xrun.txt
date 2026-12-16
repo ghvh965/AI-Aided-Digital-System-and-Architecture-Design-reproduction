@@ -1,0 +1,16 @@
+mult_apx_d1            bit_exact=PASS mismatches=0 (golden 65536 lines, rtl 65536 lines) exact_prod_mism=43879
+mult_apx_d2            bit_exact=PASS mismatches=0 (golden 65536 lines, rtl 65536 lines) exact_prod_mism=61896
+mult_apx_f10a          bit_exact=PASS mismatches=0 (golden 65536 lines, rtl 65536 lines) exact_prod_mism=46451
+mult_apx_f10b          bit_exact=PASS mismatches=0 (golden 65536 lines, rtl 65536 lines) exact_prod_mism=49989
+mult_apx_f10c          bit_exact=PASS mismatches=0 (golden 65536 lines, rtl 65536 lines) exact_prod_mism=53670
+mult_apx_f10d          bit_exact=PASS mismatches=0 (golden 65536 lines, rtl 65536 lines) exact_prod_mism=57059
+mult_apx_f10e          bit_exact=PASS mismatches=0 (golden 65536 lines, rtl 65536 lines) exact_prod_mism=59786
+mult_apx_f10g          bit_exact=PASS mismatches=0 (golden 65536 lines, rtl 65536 lines) exact_prod_mism=63280
+mult_apx_f8a           bit_exact=PASS mismatches=0 (golden 65536 lines, rtl 65536 lines) exact_prod_mism=46607
+mult_apx_f8b           bit_exact=PASS mismatches=0 (golden 65536 lines, rtl 65536 lines) exact_prod_mism=45926
+mult_apx_f8c           bit_exact=PASS mismatches=0 (golden 65536 lines, rtl 65536 lines) exact_prod_mism=45054
+mult_apx_f8e           bit_exact=PASS mismatches=0 (golden 65536 lines, rtl 65536 lines) exact_prod_mism=46127
+mult_apx_f8f           bit_exact=PASS mismatches=0 (golden 65536 lines, rtl 65536 lines) exact_prod_mism=45221
+mult_apx_f8g           bit_exact=PASS mismatches=0 (golden 65536 lines, rtl 65536 lines) exact_prod_mism=43265
+mult_dadda_exact_8     bit_exact=PASS mismatches=0 (golden 65536 lines, rtl 65536 lines) exact_prod_mism=0
+ALL_BIT_EXACT_PASS

@@ -1,0 +1,18 @@
+# Snapshot of the lab2_2 RTL validation data (9 configurations).
+# Provenance: the lab2_2 repo results/lab2_2/dse_<cfg>/summary.json
+#   (area_um2 = cell_area_um2, slack_ns = worst_slack_ns, cells = cell_count) and
+#   dse_<cfg>/frame_cycles.txt (avg_cycles = average of C09 f1 / C10 f1 / C10 f2, all identical).
+# Fixed RTL layer: IN 5x6x2, OUT_C=3, K 3x3, STRIDE 1, PAD 1 -> OUT 5x6 (90 outputs, 1620 MACs).
+# Architecture: output-stationary conv accelerator, P_OC = output-channel lanes,
+#   P_K = kernel-tap lanes (TK variants), OVL = double-buffered CALC/EMIT overlap variant.
+# All 9 configs: Genus 28nm-like library, 10 ns clock, timing_met = true, RTL sim 10/10 PASS.
+config,P_OC,P_K,OVL,avg_cycles,area_um2,slack_ns,cells,provenance
+P_OC1,1,1,0,1710,14198.258,2.467,3896,results/lab2_2/dse_P_OC1
+P_OC2,2,1,0,1170,16009.644,2.441,4610,results/lab2_2/dse_P_OC2
+P_OC3,3,1,0,630,18146.982,2.273,5488,results/lab2_2/dse_P_OC3
+P_OC3_TK2,3,2,0,390,30123.360,0.521,9827,results/lab2_2/dse_P_OC3_TK2
+P_OC3_TK3,3,3,0,270,39591.946,0.002,13788,results/lab2_2/dse_P_OC3_TK3
+P_OC3_TK5,3,5,0,210,58228.074,0.000,21674,results/lab2_2/dse_P_OC3_TK5
+P_OC3_TK9,3,9,0,150,95090.133,0.000,37150,results/lab2_2/dse_P_OC3_TK9
+P_OC2_TK2,2,2,0,690,25149.483,0.005,7995,results/lab2_2/dse_P_OC2_TK2
+P_OC3_TK2_OVL,3,2,1,303,33151.360,0.023,11000,results/lab2_2/dse_P_OC3_TK2_OVL

@@ -1,0 +1,239 @@
+$ C:\Python314\python.exe C:\Users\DELL\Documents\Qoder\2026-12-16\paper-review-repro\karimi_mult\scripts/assignment_study.py
+
+{
+ "paper": {
+  "D1_MED": 297.9,
+  "D1_ER": 66.9,
+  "D2_MED": 409.7,
+  "D2_ER": 94.5
+ },
+ "metric_implementation_check": {
+  "bit_sliced_matches_array_path_D1_D2": true,
+  "D1_full": {
+   "MED": 353.703125,
+   "ER": 66.95404052734375
+  },
+  "D2_full": {
+   "MED": 428.53125,
+   "ER": 94.44580078125
+  }
+ },
+ "A_row_order": {
+  "D1": {
+   "MED": 353.703125,
+   "ER": 66.95404052734375,
+   "overestimates": 0
+  },
+  "D2": {
+   "MED": 428.53125,
+   "ER": 94.44580078125,
+   "overestimates": 0
+  },
+  "note": "D1 ER matches paper (66.954 vs 66.9), MED is +18.7%; D2 ER 94.446 vs 94.5, MED +4.6%"
+ },
+ "B_uniform_reversal": {
+  "D1": {
+   "MED": 353.703125,
+   "ER": 66.95404052734375
+  },
+  "identical_to_A": true
+ },
+ "C_orientation_masks": {
+  "n_masks": 8192,
+  "MED_min": 280.3671875,
+  "MED_at_min_ER": 61.962890625,
+  "MED_max": 353.703125,
+  "MED_max_ER": 66.95404052734375,
+  "ER_min": 61.86370849609375,
+  "ER_max": 66.95404052734375,
+  "n_masks_with_ER_within_0.06_of_66.9": 128,
+  "MED_range_when_ER_matches": [
+   353.625,
+   353.703125
+  ],
+  "note": "no mask gives MED near 297.9 together with ER 66.9; every mask whose ER is within 0.06 of 66.9 has MED 353.6-353.7; ER spans ~6 pp across masks"
+ },
+ "D_cascade_toggles": {
+  "n_configs": 1024,
+  "default_all_links_on": {
+   "MED": 353.703125,
+   "ER": 66.95404052734375
+  },
+  "n_configs_matching_paper_MED_and_ER": 0,
+  "closest_ER_to_66.9": {
+   "cfg": "1111111111",
+   "MED": 353.703125,
+   "ER": 66.95404052734375
+  }
+ },
+ "E_stage2_cascade_off": {
+  "MED": 372.81640625,
+  "ER": 74.41253662109375,
+  "note": "all stage-2 Cins tied 0; both MED and ER move away from Table 4"
+ },
+ "F_random_permutations": {
+  "n_samples": 60,
+  "D1_MED_range": [
+   281.3359375,
+   360.1953125
+  ],
+  "D1_ER_range": [
+   62.50762939453125,
+   65.234375
+  ],
+  "D2_MED_range": [
+   358.25,
+   439.171875
+  ],
+  "D2_ER_range": [
+   95.11566162109375,
+   95.92437744140625
+  ],
+  "corr_D1MED_D2MED": 0.9990709673204591,
+  "D2_minus_D1_MED_range": [
+   74.78125,
+   79.41796875
+  ],
+  "paper_D2_minus_D1_MED": 111.80000000000001,
+  "note": "D1 and D2 MED move together across the 60 random assignments explored here; the paper's D2-D1 gap (111.8) is far outside the 74.8-79.4 range spanned by these samples."
+ },
+ "G_swaps": {
+  "n_single_swaps": 140,
+  "min_MED_single_swap": [
+   {
+    "swap": [
+     10,
+     0,
+     4
+    ],
+    "MED": 305.703125,
+    "ER": 65.87371826171875
+   },
+   {
+    "swap": [
+     10,
+     0,
+     3
+    ],
+    "MED": 317.703125,
+    "ER": 66.23382568359375
+   },
+   {
+    "swap": [
+     9,
+     1,
+     5
+    ],
+    "MED": 335.703125,
+    "ER": 66.3970947265625
+   }
+  ],
+  "n_single_with_ER_within_0.06_of_66.9": 69,
+  "min_MED_among_ER_matching_single_swap": 341.703125,
+  "two_swap": {
+   "definition": "ordered products s2 o s1 of two distinct elementary PP swaps (s1 != s2) from the 140 single-swap list, applied to the row-order assignment of Design #1; each distinct resulting assignment evaluated once",
+   "n_ordered_pair_products": 19460,
+   "n_unique_two_swap_assignments": 9534,
+   "n_unique_assignments_identity_plus_single_plus_two": 9675,
+   "n_with_ER_within_0.06_of_66.9": 2449,
+   "min_MED_among_ER_matching": 337.859375,
+   "best_ER_matching": [
+    {
+     "swaps": [
+      [
+       5,
+       0,
+       2
+      ],
+      [
+       9,
+       1,
+       3
+      ]
+     ],
+     "MED": 337.859375,
+     "ER": 66.8731689453125
+    },
+    {
+     "swaps": [
+      [
+       6,
+       0,
+       3
+      ],
+      [
+       9,
+       0,
+       3
+      ]
+     ],
+     "MED": 339.42578125,
+     "ER": 66.87774658203125
+    },
+    {
+     "swaps": [
+      [
+       6,
+       0,
+       1
+      ],
+      [
+       9,
+       0,
+       3
+      ]
+     ],
+     "MED": 339.4765625,
+     "ER": 66.87774658203125
+    }
+   ],
+   "min_MED_overall": {
+    "MED": 290.80859375,
+    "ER": 64.52789306640625,
+    "swaps": [
+     [
+      8,
+      0,
+      2
+     ],
+     [
+      10,
+      0,
+      4
+     ]
+    ]
+   },
+   "closest_to_paper_MED_297.9": {
+    "MED": 297.83984375,
+    "ER": 65.09552001953125,
+    "swaps": [
+     [
+      7,
+      1,
+      2
+     ],
+     [
+      10,
+      0,
+      4
+     ]
+    ]
+   },
+   "assignments_within_8_of_paper_MED": {
+    "MED_window": [
+     289.9,
+     305.9
+    ],
+    "n": 124,
+    "ER_range": [
+     64.4134521484375,
+     65.97900390625
+    ]
+   },
+   "n_matching_paper_MED_and_ER": 0,
+   "note": "exhaustive over all 140 single swaps and all two-swap products around row-order; best ER-matching MED is 337.859 (still 13.4% above 297.9); the assignment closest to paper MED=297.9 has MED 297.840, ER 65.096%; no explored assignment matches both."
+  }
+ }
+}
+
+[stderr]

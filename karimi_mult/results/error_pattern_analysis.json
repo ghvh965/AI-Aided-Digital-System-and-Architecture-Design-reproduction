@@ -1,0 +1,103 @@
+{
+  "variants": [
+    "mult_apx_d1",
+    "mult_apx_d2",
+    "mult_apx_f10a",
+    "mult_apx_f10b",
+    "mult_apx_f10c",
+    "mult_apx_f10d",
+    "mult_apx_f10e",
+    "mult_apx_f10g",
+    "mult_apx_f8a",
+    "mult_apx_f8b",
+    "mult_apx_f8c",
+    "mult_apx_f8e",
+    "mult_apx_f8f",
+    "mult_apx_f8g"
+  ],
+  "n_variants": 14,
+  "note_variants": "14 approximate variants (D1, D2, 6 Fig. 8 + 6 Fig. 10); the exact Dadda baseline is the all-zero-error reference and is excluded from correlations.",
+  "PSNR_mean": [
+    29.94703970202747,
+    24.191765849227835,
+    29.916577996674075,
+    29.776874812151124,
+    29.42141311137313,
+    28.462982970322596,
+    26.817964505402426,
+    20.991266049426603,
+    26.826197376371038,
+    26.855898025961256,
+    27.009322905703794,
+    25.507475063020994,
+    25.244178251856386,
+    24.62943728618176
+  ],
+  "SSIM_mean": [
+    0.9685793373181575,
+    0.9272764532480676,
+    0.9684799777987684,
+    0.9680179666418764,
+    0.9667708381066963,
+    0.9624188602140372,
+    0.9513616947426001,
+    0.8829079951663644,
+    0.956678403639336,
+    0.9555408448659369,
+    0.9512962923959732,
+    0.9399592937484117,
+    0.9348667183063232,
+    0.9292026893331519
+  ],
+  "feature_correlations": {
+    "MED": {
+      "spearman_vs_PSNR": -0.6747252747252748,
+      "p_PSNR": 0.008117706397553255,
+      "pearson_vs_PSNR": -0.2592224751777952,
+      "spearman_vs_SSIM": -0.6439560439560439
+    },
+    "NED": {
+      "spearman_vs_PSNR": -0.6747252747252748,
+      "p_PSNR": 0.008117706397553255,
+      "pearson_vs_PSNR": -0.25922247517779523,
+      "spearman_vs_SSIM": -0.6439560439560439
+    },
+    "ER_pct": {
+      "spearman_vs_PSNR": -0.24835164835164836,
+      "p_PSNR": 0.3919195389384575,
+      "pearson_vs_PSNR": -0.3814058591723368,
+      "spearman_vs_SSIM": -0.16483516483516483
+    },
+    "MaxED": {
+      "spearman_vs_PSNR": 0.585904505000135,
+      "p_PSNR": 0.02768362384435284,
+      "pearson_vs_PSNR": 0.031993725752485117,
+      "spearman_vs_SSIM": 0.5704859653948683
+    },
+    "MED_small_0_41": {
+      "spearman_vs_PSNR": -0.06380641924868087,
+      "p_PSNR": 0.8284403401618445,
+      "pearson_vs_PSNR": -0.6597239570691157,
+      "spearman_vs_SSIM": -0.06600664060208367
+    },
+    "kernel_weighted_MED": {
+      "spearman_vs_PSNR": -0.8241758241758241,
+      "p_PSNR": 0.00028870384974594377,
+      "pearson_vs_PSNR": -0.7348581705954218,
+      "spearman_vs_SSIM": -0.7318681318681319
+    },
+    "corr_absED_product": {
+      "spearman_vs_PSNR": 0.3406593406593406,
+      "p_PSNR": 0.23331605103682382,
+      "pearson_vs_PSNR": 0.1801639828230771,
+      "spearman_vs_SSIM": 0.432967032967033
+    }
+  },
+  "examples": {
+    "f8a_vs_f8c": "f8a has 2.46x larger global MED than f8c (1130 vs 459) but its mean PSNR is only 0.18 dB lower (26.83 vs 27.01 dB): global MED strongly overstates the image-quality difference.",
+    "f8b_vs_f8g": "f8b MED 728 vs f8g 452, yet mean PSNR 26.86 vs 24.63 dB: lower MED can give worse images when the error pattern is concentrated on kernel-relevant values.",
+    "d1_vs_d2": "D1 and D2 differ 1.21x in global MED (354 vs 429) but 2.69x in MED over operands <=41 (41.1 vs 110.5) and 1.44x in kernel-weighted MED (165 vs 238), matching the PSNR gap 29.95 vs 24.19 dB."
+  },
+  "jpeg_note": "all 14 approximate variants are used (exact Dadda baseline excluded); image metrics computed on 6 unique substitute 384x284 images: astronaut, coffee, chelsea, rocket, stereo_motorcycle, hubble_deep_field.",
+  "statistics_note": "Spearman n=14 approximate variants; p-values in feature_correlations. With n=14 the ranking between the two strongest features (kernel-weighted vs global MED) is not statistically tested; both are strong, negative, and significant at p<0.05."
+}

@@ -1,0 +1,90 @@
+{
+  "directives": [
+    "SpatialMap(2, 2) X",
+    "TemporalMap(3, 3) S"
+  ],
+  "num_pes": 3,
+  "feature_map": {
+    "input_width": 17,
+    "x_out": 12,
+    "s": 6
+  },
+  "time_steps": 4,
+  "macs_total": 72,
+  "macs_formula_X_times_S": 72,
+  "steps_2_3_outer_fold": [
+    {
+      "PE0": "x'=6..7, s=0..2",
+      "PE1": "x'=8..9, s=0..2",
+      "PE2": "x'=10..11, s=0..2"
+    },
+    {
+      "PE0": "x'=6..7, s=3..5",
+      "PE1": "x'=8..9, s=3..5",
+      "PE2": "x'=10..11, s=3..5"
+    }
+  ],
+  "fig4e_time_step_0_1_match": true,
+  "got_time_step_0_1": {
+    "time_step_0": {
+      "PE0": [
+        "{0,1}",
+        "{0,1,2}"
+      ],
+      "PE1": [
+        "{2,3}",
+        "{0,1,2}"
+      ],
+      "PE2": [
+        "{4,5}",
+        "{0,1,2}"
+      ]
+    },
+    "time_step_1": {
+      "PE0": [
+        "{0,1}",
+        "{3,4,5}"
+      ],
+      "PE1": [
+        "{2,3}",
+        "{3,4,5}"
+      ],
+      "PE2": [
+        "{4,5}",
+        "{3,4,5}"
+      ]
+    }
+  },
+  "expected_time_step_0_1": {
+    "time_step_0": {
+      "PE0": [
+        "{0,1}",
+        "{0,1,2}"
+      ],
+      "PE1": [
+        "{2,3}",
+        "{0,1,2}"
+      ],
+      "PE2": [
+        "{4,5}",
+        "{0,1,2}"
+      ]
+    },
+    "time_step_1": {
+      "PE0": [
+        "{0,1}",
+        "{3,4,5}"
+      ],
+      "PE1": [
+        "{2,3}",
+        "{3,4,5}"
+      ],
+      "PE2": [
+        "{4,5}",
+        "{3,4,5}"
+      ]
+    }
+  },
+  "per_step_pe_macs": 6,
+  "note": "Time steps 2-3 repeat the same S pattern for the folded outer X' block x'=6..11 (supplied by the omitted TemporalMap(6,6) X' of Fig. 4(c))."
+}

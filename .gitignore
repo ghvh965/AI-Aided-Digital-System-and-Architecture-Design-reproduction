@@ -1,0 +1,18 @@
+# local paper PDFs / text dumps are working copies, not redistributed
+papers/*.pdf
+papers/*.txt
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+# EDA build artifacts
+build/
+*.log.tmp
+xcelium.d/
+INCA_libs/
+*.history
+# temp / os
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

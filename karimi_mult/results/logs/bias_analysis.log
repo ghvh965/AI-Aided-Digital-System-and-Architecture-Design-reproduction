@@ -1,0 +1,20 @@
+$ C:\Python314\python.exe C:\Users\DELL\Documents\Qoder\2026-12-16\paper-review-repro\karimi_mult\model/bias_analysis.py
+
+=== Signed error (exact - approx), all variants: fraction underestimate = 100%, overestimate = 0% ===
+  mult_apx_d1: mean=353.70 MED=353.70 ER=66.95% std=500.56
+    bias correction: b_opt(grid)=256 MED 353.7 -> 319.7 (-9.6%), ER 67.0 -> 86.5%, median ED=256
+    small operands <=41: MED=11.3 (max<=15), ratio small/global=0.12, rel err 9.8% vs global 2.2%
+  mult_apx_d2: mean=428.53 MED=428.53 ER=94.45% std=502.17
+    bias correction: b_opt(grid)=248 MED 428.5 -> 321.6 (-25.0%), ER 94.4 -> 99.7%, median ED=246
+    small operands <=41: MED=52.7 (max<=15), ratio small/global=0.26, rel err 26.3% vs global 2.6%
+=== Error-pattern vs image quality (14 approximate variants) ===
+  MED                    spearman(PSNR)=-0.675 pearson=-0.259 spearman(SSIM)=-0.644
+  NED                    spearman(PSNR)=-0.675 pearson=-0.259 spearman(SSIM)=-0.644
+  ER_pct                 spearman(PSNR)=-0.248 pearson=-0.381 spearman(SSIM)=-0.165
+  MaxED                  spearman(PSNR)=+0.586 pearson=+0.032 spearman(SSIM)=+0.570
+  MED_small_0_41         spearman(PSNR)=-0.064 pearson=-0.660 spearman(SSIM)=-0.066
+  kernel_weighted_MED    spearman(PSNR)=-0.824 pearson=-0.735 spearman(SSIM)=-0.732
+  corr_absED_product     spearman(PSNR)=+0.341 pearson=+0.180 spearman(SSIM)=+0.433
+bias_analysis.py done
+
+[stderr]

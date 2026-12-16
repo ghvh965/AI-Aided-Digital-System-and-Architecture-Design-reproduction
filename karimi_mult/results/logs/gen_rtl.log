@@ -1,0 +1,21 @@
+$ C:\Python314\python.exe C:\Users\DELL\Documents\Qoder\2026-12-16\paper-review-repro\karimi_mult\scripts/gen_rtl.py
+
+variant                      MED      ER%   MaxED  neg    golden_sha256
+mult_apx_d1              353.703   66.954    4240    0 ba6662aecabdaf1b
+mult_apx_d2              428.531   94.446    4226    0 eee15e996b94debe
+mult_dadda_exact_8         0.000    0.000       0    0 4eb94fdb153aef01
+mult_apx_f8a            1130.242   71.117   10404    0 25e9d5db23a67986
+mult_apx_f8b             727.969   70.078    9348    0 3d0c6e18fddfdf1a
+mult_apx_f8c             459.336   68.747    4644    0 63c3018fc2469814
+mult_apx_f8e             500.898   70.384    3620    0 46f683a4b2837294
+mult_apx_f8f             470.461   69.002    4228    0 1a5880bb6030871e
+mult_apx_f8g             451.559   66.017    4132    0 86ba195e0660752e
+mult_apx_f10a            354.078   70.879    4240    0 b86d1ef50deda879
+mult_apx_f10b            355.297   76.277    4234    0 e3ec4fbad1f535b4
+mult_apx_f10c            358.773   81.894    4276    0 cdc3c200b07b19ae
+mult_apx_f10d            366.734   87.065    4258    0 9f5420f19ad05317
+mult_apx_f10e            385.949   91.226    4226    0 1262c0b7255d5b18
+mult_apx_f10g            544.500   96.558    4098    0 aedeec19e6c9fdc9
+total variants: 15
+
+[stderr]

@@ -1,0 +1,807 @@
+{
+  "what": "maestro_lite: simplified reproduction of MAESTRO (MICRO 2019, arXiv:1805.02566)",
+  "run_time_seconds": {
+    "fig4_fig5": 0.08201193809509277,
+    "dataflow_eval": 2.263195037841797,
+    "lab2_validation": 0.8919434547424316,
+    "tests": 0.11539101600646973,
+    "total": 3.3555614948272705
+  },
+  "result_files": [
+    {
+      "file": "results/adaptive_summary.csv",
+      "bytes": 594
+    },
+    {
+      "file": "results/dataflow_eval.csv",
+      "bytes": 8948
+    },
+    {
+      "file": "results/dataflow_eval.json",
+      "bytes": 41330
+    },
+    {
+      "file": "results/fig4_mapping.csv",
+      "bytes": 436
+    },
+    {
+      "file": "results/fig4_summary.json",
+      "bytes": 1674
+    },
+    {
+      "file": "results/fig5_mapping.csv",
+      "bytes": 2041
+    },
+    {
+      "file": "results/fig5_reuse_table.csv",
+      "bytes": 2088
+    },
+    {
+      "file": "results/fig6_mapping.csv",
+      "bytes": 964
+    },
+    {
+      "file": "results/fig6_summary.json",
+      "bytes": 7215
+    },
+    {
+      "file": "results/fig_energy_breakdown.png",
+      "bytes": 66174
+    },
+    {
+      "file": "results/fig_lab2_pareto.png",
+      "bytes": 112073
+    },
+    {
+      "file": "results/fig_lab2_pred_vs_measured.png",
+      "bytes": 86386
+    },
+    {
+      "file": "results/fig_reuse_factors.png",
+      "bytes": 101238
+    },
+    {
+      "file": "results/fig_runtime_energy.png",
+      "bytes": 78053
+    },
+    {
+      "file": "results/lab2_validation.csv",
+      "bytes": 2145
+    },
+    {
+      "file": "results/lab2_validation.json",
+      "bytes": 10604
+    },
+    {
+      "file": "results/trend_comparison.json",
+      "bytes": 8112
+    }
+  ],
+  "key_numbers": {
+    "tier0": {
+      "fig4_time_steps": 4,
+      "fig4_macs": 72,
+      "fig4e_match": true,
+      "fig5_cases": [
+        {
+          "case": "A",
+          "informal_name": "Output-Stationary",
+          "time_steps": "24",
+          "macs_total": "72",
+          "temporal_reuse": "T: output reduction (accumulation)",
+          "spatial_reuse": "S: weight multicast"
+        },
+        {
+          "case": "B",
+          "informal_name": "Weight-Stationary",
+          "time_steps": "24",
+          "macs_total": "72",
+          "temporal_reuse": "T: weight multicast",
+          "spatial_reuse": "S: weight multicast"
+        },
+        {
+          "case": "C",
+          "informal_name": "Collaborative Output-Stationary",
+          "time_steps": "24",
+          "macs_total": "72",
+          "temporal_reuse": "T: output reduction (accumulation)",
+          "spatial_reuse": "S: output reduction"
+        },
+        {
+          "case": "D",
+          "informal_name": "Collaborative Weight-Stationary",
+          "time_steps": "24",
+          "macs_total": "72",
+          "temporal_reuse": "T: weight multicast",
+          "spatial_reuse": "S: output reduction"
+        },
+        {
+          "case": "E",
+          "informal_name": "Tiled Collaborative Weight-Stationary",
+          "time_steps": "12",
+          "macs_total": "72",
+          "temporal_reuse": "T: weight multicast; T: input multicast (partial)",
+          "spatial_reuse": "S: output reduction"
+        },
+        {
+          "case": "F",
+          "informal_name": "Clustered Tiled Collaborative Weight-Stationary",
+          "time_steps": "12",
+          "macs_total": "72",
+          "temporal_reuse": "T: weight multicast",
+          "spatial_reuse": "S: output reduction"
+        }
+      ],
+      "fig6_macs": 15552,
+      "fig6_macs_formula": 15552,
+      "fig6d_checks": 36,
+      "fig6d_mismatches": 0,
+      "fig6d_paper_table_matched": true,
+      "fig6d_cluster1_t1_output_X": "{2}",
+      "fig6d_note": "All 36 Fig. 6(d) checks (Input/Weight/Output x PE0-PE5 x t=0/1, all printed columns) match the paper figure rendered from PDF p.8, including Cluster 1 (PE3-PE5) t=1 Output X'=2. Note: that printed cell disagrees with the literal Fig. 6(a) loop nest x'=x-s, which gives X'=1 for both clusters at t=1; the enumerator follows the printed Fig. 6(d) table via model.fig6_output_coords (x'=(x_start-s_start)*(cluster+1))."
+    },
+    "tier12": {
+      "hw": {
+        "num_pes": 256,
+        "noc_bw_gbps": 32.0,
+        "data_bytes": 2,
+        "clock_ghz": 1.0,
+        "macs_per_pe_per_cycle": 1,
+        "noc_latency_cycles": 10,
+        "spatial_multicast": true,
+        "spatial_reduction": true
+      },
+      "energy_constants": {
+        "e_mac": 1.0,
+        "e_l1_rd": 1.0,
+        "e_l1_wr": 1.2,
+        "e_l2_rd": 6.0,
+        "e_l2_wr": 6.0,
+        "note": "ASSUMED relative energies (28nm-like, NOT from the paper): E_mac=1.0, E_l1_rd=1.0, E_l1_wr=1.2, E_l2_rd=6.0, E_l2_wr=6.0"
+      },
+      "all_mac_invariants_ok": true,
+      "layers": {
+        "early_r50c1": {
+          "op_type": "early",
+          "Y_out": 112,
+          "X_out": 112,
+          "macs_formula": 118013952,
+          "algorithmic_max_reuse": {
+            "activation": 743.6291871455577,
+            "filter": 12544.0,
+            "output": 147.0
+          }
+        },
+        "early_vgg16_c1": {
+          "op_type": "early",
+          "Y_out": 222,
+          "X_out": 222,
+          "macs_formula": 85162752,
+          "algorithmic_max_reuse": {
+            "activation": 565.7602040816327,
+            "filter": 49284.0,
+            "output": 27.0
+          }
+        },
+        "late_vgg16_c11": {
+          "op_type": "late",
+          "Y_out": 12,
+          "X_out": 12,
+          "macs_formula": 339738624,
+          "algorithmic_max_reuse": {
+            "activation": 3385.469387755102,
+            "filter": 144.0,
+            "output": 4608.0
+          }
+        },
+        "pointwise_1x1": {
+          "op_type": "pointwise",
+          "Y_out": 56,
+          "X_out": 56,
+          "macs_formula": 51380224,
+          "algorithmic_max_reuse": {
+            "activation": 64.0,
+            "filter": 3136.0,
+            "output": 256.0
+          }
+        },
+        "depthwise_3x3": {
+          "op_type": "depthwise",
+          "Y_out": 110,
+          "X_out": 110,
+          "macs_formula": 3484800,
+          "algorithmic_max_reuse": {
+            "activation": 8.681441326530612,
+            "filter": 12100.0,
+            "output": 288.0
+          }
+        }
+      },
+      "metric_table": {
+        "early_r50c1": {
+          "C-P": {
+            "runtime_cycles": 39338040.875,
+            "activation_reuse": 3.4236,
+            "filter_reuse": 12544.0,
+            "noc_bw_req_gbps": 153.0748,
+            "noc_bw_used_gbps": 1.7938,
+            "energy_total_norm": 5.1526,
+            "energy_l2_rd_norm": 1.753,
+            "energy_l2_wr_norm": 0.0408,
+            "occupancy": 0.0117
+          },
+          "X-P": {
+            "runtime_cycles": 1474873.0,
+            "activation_reuse": 11.7209,
+            "filter_reuse": 12544.0,
+            "noc_bw_req_gbps": 54.1724,
+            "noc_bw_used_gbps": 16.9323,
+            "energy_total_norm": 3.8434,
+            "energy_l2_rd_norm": 0.594,
+            "energy_l2_wr_norm": 0.1224,
+            "occupancy": 0.3126
+          },
+          "YX-P": {
+            "runtime_cycles": 121026912.0,
+            "activation_reuse": 2.6667,
+            "filter_reuse": 8.0,
+            "noc_bw_req_gbps": 259.483,
+            "noc_bw_used_gbps": 0.9884,
+            "energy_total_norm": 6.649,
+            "energy_l2_rd_norm": 3.0,
+            "energy_l2_wr_norm": 0.0408,
+            "occupancy": 0.0038
+          },
+          "YR-P": {
+            "runtime_cycles": 69652866.0,
+            "activation_reuse": 6.8472,
+            "filter_reuse": 348.4444,
+            "noc_bw_req_gbps": 83.2109,
+            "noc_bw_used_gbps": 0.5507,
+            "energy_total_norm": 4.211,
+            "energy_l2_rd_norm": 0.9343,
+            "energy_l2_wr_norm": 0.0816,
+            "occupancy": 0.0066
+          },
+          "KC-P": {
+            "runtime_cycles": 39590222.0,
+            "activation_reuse": 3.4236,
+            "filter_reuse": 12544.0,
+            "noc_bw_req_gbps": 153.0748,
+            "noc_bw_used_gbps": 1.7824,
+            "energy_total_norm": 5.1526,
+            "energy_l2_rd_norm": 1.753,
+            "energy_l2_wr_norm": 0.0408,
+            "occupancy": 0.0116
+          }
+        },
+        "early_vgg16_c1": {
+          "C-P": {
+            "runtime_cycles": 35122411.125,
+            "activation_reuse": 2.9732,
+            "filter_reuse": 49284.0,
+            "noc_bw_req_gbps": 191.1776,
+            "noc_bw_used_gbps": 1.8108,
+            "energy_total_norm": 5.6884,
+            "energy_l2_rd_norm": 2.0181,
+            "energy_l2_wr_norm": 0.2222,
+            "occupancy": 0.0095
+          },
+          "X-P": {
+            "runtime_cycles": 1630726.75,
+            "activation_reuse": 8.84,
+            "filter_reuse": 49284.0,
+            "noc_bw_req_gbps": 114.8178,
+            "noc_bw_used_gbps": 23.4227,
+            "energy_total_norm": 5.0591,
+            "energy_l2_rd_norm": 1.1233,
+            "energy_l2_wr_norm": 0.6667,
+            "occupancy": 0.204
+          },
+          "YX-P": {
+            "runtime_cycles": 177068520.0,
+            "activation_reuse": 2.3957,
+            "filter_reuse": 7.9286,
+            "noc_bw_req_gbps": 297.4281,
+            "noc_bw_used_gbps": 0.5588,
+            "energy_total_norm": 7.1846,
+            "energy_l2_rd_norm": 3.2633,
+            "energy_l2_wr_norm": 0.2242,
+            "occupancy": 0.0019
+          },
+          "YR-P": {
+            "runtime_cycles": 115355227.625,
+            "activation_reuse": 5.9464,
+            "filter_reuse": 579.8118,
+            "noc_bw_req_gbps": 124.9111,
+            "noc_bw_used_gbps": 0.3602,
+            "energy_total_norm": 4.9788,
+            "energy_l2_rd_norm": 1.2416,
+            "energy_l2_wr_norm": 0.4444,
+            "occupancy": 0.0029
+          },
+          "KC-P": {
+            "runtime_cycles": 45864366.0,
+            "activation_reuse": 2.9732,
+            "filter_reuse": 49284.0,
+            "noc_bw_req_gbps": 191.1776,
+            "noc_bw_used_gbps": 1.3867,
+            "energy_total_norm": 5.6884,
+            "energy_l2_rd_norm": 2.0181,
+            "energy_l2_wr_norm": 0.2222,
+            "occupancy": 0.0073
+          }
+        },
+        "late_vgg16_c11": {
+          "C-P": {
+            "runtime_cycles": 86409235.125,
+            "activation_reuse": 1.0,
+            "filter_reuse": 1.0,
+            "noc_bw_req_gbps": 1024.1111,
+            "noc_bw_used_gbps": 15.7287,
+            "energy_total_norm": 17.4016,
+            "energy_l2_rd_norm": 12.0,
+            "energy_l2_wr_norm": 0.0013,
+            "occupancy": 0.0154
+          },
+          "X-P": {
+            "runtime_cycles": 38174740.5,
+            "activation_reuse": 6.6122,
+            "filter_reuse": 144.0,
+            "noc_bw_req_gbps": 137.8765,
+            "noc_bw_used_gbps": 4.7931,
+            "energy_total_norm": 5.6043,
+            "energy_l2_rd_norm": 1.6144,
+            "energy_l2_wr_norm": 0.6667,
+            "occupancy": 0.0348
+          },
+          "YX-P": {
+            "runtime_cycles": 374452596.0,
+            "activation_reuse": 2.25,
+            "filter_reuse": 6.0,
+            "noc_bw_req_gbps": 313.037,
+            "noc_bw_used_gbps": 1.1094,
+            "energy_total_norm": 7.4025,
+            "energy_l2_rd_norm": 3.6671,
+            "energy_l2_wr_norm": 0.0017,
+            "occupancy": 0.0035
+          },
+          "YR-P": {
+            "runtime_cycles": 235929900.0,
+            "activation_reuse": 5.1429,
+            "filter_reuse": 12.0,
+            "noc_bw_req_gbps": 170.6667,
+            "noc_bw_used_gbps": 0.96,
+            "energy_total_norm": 5.732,
+            "energy_l2_rd_norm": 1.9987,
+            "energy_l2_wr_norm": 0.3333,
+            "occupancy": 0.0056
+          },
+          "KC-P": {
+            "runtime_cycles": 73138254.0,
+            "activation_reuse": 2.5714,
+            "filter_reuse": 144.0,
+            "noc_bw_req_gbps": 203.5556,
+            "noc_bw_used_gbps": 3.6935,
+            "energy_total_norm": 5.8716,
+            "energy_l2_rd_norm": 2.3841,
+            "energy_l2_wr_norm": 0.0104,
+            "occupancy": 0.0181
+          }
+        },
+        "pointwise_1x1": {
+          "C-P": {
+            "runtime_cycles": 8431627.125,
+            "activation_reuse": 1.0,
+            "filter_reuse": 3136.0,
+            "noc_bw_req_gbps": 514.1633,
+            "noc_bw_used_gbps": 12.239,
+            "energy_total_norm": 10.2304,
+            "energy_l2_rd_norm": 6.0019,
+            "energy_l2_wr_norm": 0.0234,
+            "occupancy": 0.0238
+          },
+          "X-P": {
+            "runtime_cycles": 15599634.0,
+            "activation_reuse": 1.0,
+            "filter_reuse": 3136.0,
+            "noc_bw_req_gbps": 1024.1633,
+            "noc_bw_used_gbps": 13.1768,
+            "energy_total_norm": 23.3789,
+            "energy_l2_rd_norm": 11.9785,
+            "energy_l2_wr_norm": 6.0,
+            "occupancy": 0.0129
+          },
+          "YX-P": {
+            "runtime_cycles": 221119456.0,
+            "activation_reuse": 1.0,
+            "filter_reuse": 8.0,
+            "noc_bw_req_gbps": 578.0,
+            "noc_bw_used_gbps": 0.5246,
+            "energy_total_norm": 11.1281,
+            "energy_l2_rd_norm": 6.75,
+            "energy_l2_wr_norm": 0.0234,
+            "occupancy": 0.0009
+          },
+          "YR-P": {
+            "runtime_cycles": 314705440.0,
+            "activation_reuse": 2.0,
+            "filter_reuse": 56.0,
+            "noc_bw_req_gbps": 521.1429,
+            "noc_bw_used_gbps": 0.3324,
+            "energy_total_norm": 13.3051,
+            "energy_l2_rd_norm": 6.0837,
+            "energy_l2_wr_norm": 3.0,
+            "occupancy": 0.0006
+          },
+          "KC-P": {
+            "runtime_cycles": 33726510.0,
+            "activation_reuse": 1.0,
+            "filter_reuse": 3136.0,
+            "noc_bw_req_gbps": 520.1633,
+            "noc_bw_used_gbps": 3.0955,
+            "energy_total_norm": 10.3851,
+            "energy_l2_rd_norm": 6.0722,
+            "energy_l2_wr_norm": 0.0938,
+            "occupancy": 0.006
+          }
+        },
+        "depthwise_3x3": {
+          "C-P": {
+            "runtime_cycles": 268899.0,
+            "activation_reuse": 2.9464,
+            "filter_reuse": 12100.0,
+            "noc_bw_req_gbps": 230.7009,
+            "noc_bw_used_gbps": 11.6788,
+            "energy_total_norm": 6.2442,
+            "energy_l2_rd_norm": 2.0369,
+            "energy_l2_wr_norm": 0.6667,
+            "occupancy": 0.0506
+          },
+          "X-P": {
+            "runtime_cycles": 85444.75,
+            "activation_reuse": 8.6814,
+            "filter_reuse": 12100.0,
+            "noc_bw_req_gbps": 115.9076,
+            "noc_bw_used_gbps": 18.4656,
+            "energy_total_norm": 4.63,
+            "energy_l2_rd_norm": 0.6916,
+            "energy_l2_wr_norm": 0.6667,
+            "occupancy": 0.1593
+          },
+          "YX-P": {
+            "runtime_cycles": 4288205.0,
+            "activation_reuse": 2.3913,
+            "filter_reuse": 7.8571,
+            "noc_bw_req_gbps": 281.0828,
+            "noc_bw_used_gbps": 0.8923,
+            "energy_total_norm": 6.9527,
+            "energy_l2_rd_norm": 3.2727,
+            "energy_l2_wr_norm": 0.0212,
+            "occupancy": 0.0032
+          },
+          "YR-P": {
+            "runtime_cycles": 8608916.25,
+            "activation_reuse": 2.9464,
+            "filter_reuse": 142.3529,
+            "noc_bw_req_gbps": 234.2553,
+            "noc_bw_used_gbps": 0.3704,
+            "energy_total_norm": 6.2942,
+            "energy_l2_rd_norm": 2.0785,
+            "energy_l2_wr_norm": 0.6667,
+            "occupancy": 0.0016
+          },
+          "KC-P": {
+            "runtime_cycles": 268899.0,
+            "activation_reuse": 2.9464,
+            "filter_reuse": 12100.0,
+            "noc_bw_req_gbps": 230.7009,
+            "noc_bw_used_gbps": 11.6788,
+            "energy_total_norm": 6.2442,
+            "energy_l2_rd_norm": 2.0369,
+            "energy_l2_wr_norm": 0.6667,
+            "occupancy": 0.0506
+          }
+        }
+      },
+      "trends": {
+        "a_early_reuse_ratios_YR_over_KC": {
+          "early_r50c1": {
+            "act": 2.0,
+            "filter": 0.02777777777777778
+          },
+          "early_vgg16_c1": {
+            "act": 2.0,
+            "filter": 0.01176470588235294
+          },
+          "paper": {
+            "act": 5.8,
+            "filter": 15.17
+          }
+        },
+        "b_late_YR_vs_KC": {
+          "act_rel_diff_pct": 100.0,
+          "filter_rel_diff_pct": -91.66666666666667,
+          "paper": "<11% difference"
+        },
+        "c_bw_ranking_high_to_low": {
+          "early_r50c1": [
+            "YX-P",
+            "C-P",
+            "KC-P",
+            "YR-P",
+            "X-P"
+          ],
+          "early_vgg16_c1": [
+            "YX-P",
+            "C-P",
+            "KC-P",
+            "YR-P",
+            "X-P"
+          ],
+          "late_vgg16_c11": [
+            "C-P",
+            "YX-P",
+            "KC-P",
+            "YR-P",
+            "X-P"
+          ],
+          "pointwise_1x1": [
+            "X-P",
+            "YX-P",
+            "YR-P",
+            "KC-P",
+            "C-P"
+          ],
+          "depthwise_3x3": [
+            "YX-P",
+            "YR-P",
+            "C-P",
+            "KC-P",
+            "X-P"
+          ]
+        },
+        "d_energy": {
+          "early_vgg16_c1": {
+            "C-P_is_highest": false,
+            "lowest_energy": "YR-P",
+            "KC-P_or_YR-P_lowest": true,
+            "l2_shares": {
+              "C-P": 0.39384509582348853,
+              "X-P": 0.3538131877064188,
+              "YX-P": 0.4854125449327054,
+              "YR-P": 0.3386416838920442,
+              "KC-P": 0.39384509582348853
+            }
+          },
+          "late_vgg16_c11": {
+            "C-P_is_highest": true,
+            "lowest_energy": "X-P",
+            "KC-P_or_YR-P_lowest": false,
+            "l2_shares": {
+              "C-P": 0.6896680733890036,
+              "X-P": 0.4070310765529241,
+              "YX-P": 0.49562015549327487,
+              "YR-P": 0.40684203352869025,
+              "KC-P": 0.40781478688960837
+            }
+          }
+        },
+        "adaptive": {
+          "equal_weight_op_types": [
+            "early",
+            "late",
+            "pointwise",
+            "depthwise"
+          ],
+          "static_best_runtime_dataflow": "X-P",
+          "static_best_energy_dataflow": "KC-P",
+          "adaptive_runtime_reduction_pct_vs_best_static": 12.95391116049805,
+          "adaptive_energy_reduction_pct_vs_best_static": 12.097939149435952,
+          "paper_claim": "37% runtime and 10% energy reduction",
+          "note": "equal weight per operator type (early/late/pointwise/depthwise), one representative layer each"
+        }
+      }
+    },
+    "lab2_crosscheck": {
+      "layer": {
+        "IN_H": 5,
+        "IN_W": 6,
+        "IN_C": 2,
+        "OUT_C": 3,
+        "K_H": 3,
+        "K_W": 3,
+        "STRIDE": 1,
+        "PAD": 1,
+        "OUT_H": 5,
+        "OUT_W": 6,
+        "outputs": 90,
+        "total_macs": 1620
+      },
+      "num_configs": 9,
+      "whitebox_derived": true,
+      "cycle_model_kind": "lab2_2-specific closed-form recomputation / cross-check of the RTL FSM cycle counts (occupancy + drain terms); NOT an independent MAESTRO directive-driven prediction",
+      "cycle_model_source": "347c81ab/report/notes/lab22_cycle_model.md \u00a71.3/\u00a71.5: non-OVL T = S*[G*IN_C*ceil(NTAPS/P_K) + OUT_C]; OVL T = NGROUPS*Cg + active_last",
+      "analytic_max_abs_err_pct": 0.0,
+      "analytic_mean_abs_err_pct": 0.0,
+      "analytic_cycles_note": "0% deviation is constructive: the closed form is algebraically the lab2_2 RTL FSM cycle count (same formula as the lab2_2 note), not an independent validation of MAESTRO's full model",
+      "naive_underprediction_pct_range": [
+        -60.0,
+        -5.2631578947368425
+      ],
+      "naive_mean_abs_err_pct": 30.57639250651916,
+      "pareto_front": [
+        "P_OC1",
+        "P_OC2",
+        "P_OC3",
+        "P_OC3_TK2",
+        "P_OC3_TK3",
+        "P_OC3_TK5",
+        "P_OC3_TK9",
+        "P_OC3_TK2_OVL"
+      ],
+      "pareto_front_matches_lab2_2_report_front_of_8": true,
+      "pareto_adp_recompute_note": "ADP = area x cycles recomputed here agrees with 347c81ab/report/notes/lab22_dse_analysis.md \u00a74 (AT table: OVL 10.045e6 min, TK9 14.264e6) and with its 8-point Pareto front; this is a consistency check of an existing lab2_2 analysis, not a new finding",
+      "dominated_configs": [
+        "P_OC2_TK2"
+      ],
+      "adp_area_x_cycles": {
+        "P_OC1": 24279021.18,
+        "P_OC2": 18731283.48,
+        "P_OC3": 11432598.66,
+        "P_OC3_TK2": 11748110.4,
+        "P_OC3_TK3": 10689825.420000002,
+        "P_OC3_TK5": 12227895.540000001,
+        "P_OC3_TK9": 14263519.950000001,
+        "P_OC2_TK2": 17353143.27,
+        "P_OC3_TK2_OVL": 10044862.08
+      },
+      "adp_minimizing_config": "P_OC3_TK2_OVL",
+      "adp_min_over_max_pct": -58.62740097498445,
+      "fastest_config": "P_OC3_TK9",
+      "smallest_area_config": "P_OC1",
+      "energy_only_view_note": "MAESTRO's analytical model has no area/power model (area appears only in the DSE tool with unstated synthesis constants).  Under an energy-only view the fastest / lowest-access design (P_OC3_TK9, 150 cycles, 95,090 um^2, 0 slack) looks best; an area-aware ADP view (area x cycles, proportional to per-frame energy at constant clock if power ~ area) prefers P_OC3_TK2_OVL (303 cycles, 33,151 um^2, ADP = 10.04M vs 14.26M for TK9); this matches the AT-based ADP selection already in lab22_dse_analysis.md \u00a74/\u00a75(d)."
+    },
+    "lab2_crosscheck_rows": [
+      {
+        "config": "P_OC1",
+        "measured_cycles": 1710.0,
+        "naive_peak_cycles": 1620,
+        "naive_err_pct": -5.2631578947368425,
+        "analytic_cycles": 1710,
+        "analytic_err_pct": 0.0,
+        "whitebox_derived": true,
+        "lane_utilization_pct": 94.73684210526315,
+        "area_um2": 14198.258,
+        "adp_area_x_cycles": 24279021.18,
+        "adp_rel_to_P_OC1": 1.0,
+        "slack_ns": 2.467,
+        "on_pareto_front": 1
+      },
+      {
+        "config": "P_OC2",
+        "measured_cycles": 1170.0,
+        "naive_peak_cycles": 810,
+        "naive_err_pct": -30.76923076923077,
+        "analytic_cycles": 1170,
+        "analytic_err_pct": 0.0,
+        "whitebox_derived": true,
+        "lane_utilization_pct": 69.23076923076923,
+        "area_um2": 16009.644,
+        "adp_area_x_cycles": 18731283.48,
+        "adp_rel_to_P_OC1": 0.7715007677257606,
+        "slack_ns": 2.441,
+        "on_pareto_front": 1
+      },
+      {
+        "config": "P_OC3",
+        "measured_cycles": 630.0,
+        "naive_peak_cycles": 540,
+        "naive_err_pct": -14.285714285714286,
+        "analytic_cycles": 630,
+        "analytic_err_pct": 0.0,
+        "whitebox_derived": true,
+        "lane_utilization_pct": 85.71428571428571,
+        "area_um2": 18146.982,
+        "adp_area_x_cycles": 11432598.66,
+        "adp_rel_to_P_OC1": 0.47088383733598277,
+        "slack_ns": 2.273,
+        "on_pareto_front": 1
+      },
+      {
+        "config": "P_OC3_TK2",
+        "measured_cycles": 390.0,
+        "naive_peak_cycles": 270,
+        "naive_err_pct": -30.76923076923077,
+        "analytic_cycles": 390,
+        "analytic_err_pct": 0.0,
+        "whitebox_derived": true,
+        "lane_utilization_pct": 69.23076923076923,
+        "area_um2": 30123.36,
+        "adp_area_x_cycles": 11748110.4,
+        "adp_rel_to_P_OC1": 0.483879078686977,
+        "slack_ns": 0.521,
+        "on_pareto_front": 1
+      },
+      {
+        "config": "P_OC3_TK3",
+        "measured_cycles": 270.0,
+        "naive_peak_cycles": 180,
+        "naive_err_pct": -33.333333333333336,
+        "analytic_cycles": 270,
+        "analytic_err_pct": 0.0,
+        "whitebox_derived": true,
+        "lane_utilization_pct": 66.66666666666666,
+        "area_um2": 39591.946,
+        "adp_area_x_cycles": 10689825.420000002,
+        "adp_rel_to_P_OC1": 0.440290625422981,
+        "slack_ns": 0.002,
+        "on_pareto_front": 1
+      },
+      {
+        "config": "P_OC3_TK5",
+        "measured_cycles": 210.0,
+        "naive_peak_cycles": 108,
+        "naive_err_pct": -48.57142857142857,
+        "analytic_cycles": 210,
+        "analytic_err_pct": 0.0,
+        "whitebox_derived": true,
+        "lane_utilization_pct": 51.42857142857142,
+        "area_um2": 58228.074,
+        "adp_area_x_cycles": 12227895.540000001,
+        "adp_rel_to_P_OC1": 0.5036403835782642,
+        "slack_ns": 0.0,
+        "on_pareto_front": 1
+      },
+      {
+        "config": "P_OC3_TK9",
+        "measured_cycles": 150.0,
+        "naive_peak_cycles": 60,
+        "naive_err_pct": -60.0,
+        "analytic_cycles": 150,
+        "analytic_err_pct": 0.0,
+        "whitebox_derived": true,
+        "lane_utilization_pct": 40.0,
+        "area_um2": 95090.133,
+        "adp_area_x_cycles": 14263519.950000001,
+        "adp_rel_to_P_OC1": 0.5874833192101528,
+        "slack_ns": 0.0,
+        "on_pareto_front": 1
+      },
+      {
+        "config": "P_OC2_TK2",
+        "measured_cycles": 690.0,
+        "naive_peak_cycles": 405,
+        "naive_err_pct": -41.30434782608695,
+        "analytic_cycles": 690,
+        "analytic_err_pct": 0.0,
+        "whitebox_derived": true,
+        "lane_utilization_pct": 58.69565217391305,
+        "area_um2": 25149.483,
+        "adp_area_x_cycles": 17353143.27,
+        "adp_rel_to_P_OC1": 0.7147381742182738,
+        "slack_ns": 0.005,
+        "on_pareto_front": 0
+      },
+      {
+        "config": "P_OC3_TK2_OVL",
+        "measured_cycles": 303.0,
+        "naive_peak_cycles": 270,
+        "naive_err_pct": -10.891089108910892,
+        "analytic_cycles": 303,
+        "analytic_err_pct": 0.0,
+        "whitebox_derived": true,
+        "lane_utilization_pct": 89.10891089108911,
+        "area_um2": 33151.36,
+        "adp_area_x_cycles": 10044862.08,
+        "adp_rel_to_P_OC1": 0.41372599025015555,
+        "slack_ns": 0.023,
+        "on_pareto_front": 1
+      }
+    ],
+    "tests": {
+      "passed": true,
+      "plain_runner_output_tail": "ALL TESTS PASSED"
+    }
+  }
+}

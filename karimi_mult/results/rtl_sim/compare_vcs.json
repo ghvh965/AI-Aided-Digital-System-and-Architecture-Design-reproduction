@@ -1,0 +1,38 @@
+{
+  "all_pass": true,
+  "results": {
+    "mult_dadda_exact_8": {
+      "golden_lines": 65536,
+      "rtl_lines": 65536,
+      "compared": 65536,
+      "mismatches": 0,
+      "bit_exact_pass": true,
+      "exact_product_mismatches": 0,
+      "first_mismatches": [],
+      "golden_sha256": "4eb94fdb153aef010fb7f4c1ed49fa5f16b2eb08b886fb6c0851b9bd3c88c2a4",
+      "rtl_dump_sha256": "4eb94fdb153aef010fb7f4c1ed49fa5f16b2eb08b886fb6c0851b9bd3c88c2a4"
+    },
+    "mult_apx_d1": {
+      "golden_lines": 65536,
+      "rtl_lines": 65536,
+      "compared": 65536,
+      "mismatches": 0,
+      "bit_exact_pass": true,
+      "exact_product_mismatches": 43879,
+      "first_mismatches": [],
+      "golden_sha256": "ba6662aecabdaf1b18bfd908308d4078a1de2644934c1993a2d3d4350cd0f44a",
+      "rtl_dump_sha256": "ba6662aecabdaf1b18bfd908308d4078a1de2644934c1993a2d3d4350cd0f44a"
+    },
+    "mult_apx_d2": {
+      "golden_lines": 65536,
+      "rtl_lines": 65536,
+      "compared": 65536,
+      "mismatches": 0,
+      "bit_exact_pass": true,
+      "exact_product_mismatches": 61896,
+      "first_mismatches": [],
+      "golden_sha256": "eee15e996b94debea973ad74ca9d9b4846e5e4e5c806204a5e035d363f7bdd39",
+      "rtl_dump_sha256": "eee15e996b94debea973ad74ca9d9b4846e5e4e5c806204a5e035d363f7bdd39"
+    }
+  }
+}

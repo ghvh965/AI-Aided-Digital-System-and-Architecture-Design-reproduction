@@ -1,0 +1,37 @@
+case,informal_name,time_step,pe,X_start,X_end,X_set,S_start,S_end,S_set
+A,Output-Stationary,0,0,0,1,{0},0,1,{0}
+A,Output-Stationary,0,1,1,2,{1},0,1,{0}
+A,Output-Stationary,0,2,2,3,{2},0,1,{0}
+A,Output-Stationary,1,0,0,1,{0},1,2,{1}
+A,Output-Stationary,1,1,1,2,{1},1,2,{1}
+A,Output-Stationary,1,2,2,3,{2},1,2,{1}
+B,Weight-Stationary,0,0,0,1,{0},0,1,{0}
+B,Weight-Stationary,0,1,1,2,{1},0,1,{0}
+B,Weight-Stationary,0,2,2,3,{2},0,1,{0}
+B,Weight-Stationary,1,0,3,4,{3},0,1,{0}
+B,Weight-Stationary,1,1,4,5,{4},0,1,{0}
+B,Weight-Stationary,1,2,5,6,{5},0,1,{0}
+C,Collaborative Output-Stationary,0,0,0,1,{0},0,1,{0}
+C,Collaborative Output-Stationary,0,1,0,1,{0},1,2,{1}
+C,Collaborative Output-Stationary,0,2,0,1,{0},2,3,{2}
+C,Collaborative Output-Stationary,1,0,0,1,{0},3,4,{3}
+C,Collaborative Output-Stationary,1,1,0,1,{0},4,5,{4}
+C,Collaborative Output-Stationary,1,2,0,1,{0},5,6,{5}
+D,Collaborative Weight-Stationary,0,0,0,1,{0},0,1,{0}
+D,Collaborative Weight-Stationary,0,1,0,1,{0},1,2,{1}
+D,Collaborative Weight-Stationary,0,2,0,1,{0},2,3,{2}
+D,Collaborative Weight-Stationary,1,0,1,2,{1},0,1,{0}
+D,Collaborative Weight-Stationary,1,1,1,2,{1},1,2,{1}
+D,Collaborative Weight-Stationary,1,2,1,2,{1},2,3,{2}
+E,Tiled Collaborative Weight-Stationary,0,0,0,1,{0},0,2,"{0,1}"
+E,Tiled Collaborative Weight-Stationary,0,1,0,1,{0},2,4,"{2,3}"
+E,Tiled Collaborative Weight-Stationary,0,2,0,1,{0},4,6,"{4,5}"
+E,Tiled Collaborative Weight-Stationary,1,0,1,2,{1},0,2,"{0,1}"
+E,Tiled Collaborative Weight-Stationary,1,1,1,2,{1},2,4,"{2,3}"
+E,Tiled Collaborative Weight-Stationary,1,2,1,2,{1},4,6,"{4,5}"
+F,Clustered Tiled Collaborative Weight-Stationary,0,0,0,1,{0},0,1,{0}
+F,Clustered Tiled Collaborative Weight-Stationary,0,1,0,1,{0},1,2,{1}
+F,Clustered Tiled Collaborative Weight-Stationary,0,2,0,1,{0},2,3,{2}
+F,Clustered Tiled Collaborative Weight-Stationary,1,0,2,3,{2},0,1,{0}
+F,Clustered Tiled Collaborative Weight-Stationary,1,1,2,3,{2},1,2,{1}
+F,Clustered Tiled Collaborative Weight-Stationary,1,2,2,3,{2},2,3,{2}

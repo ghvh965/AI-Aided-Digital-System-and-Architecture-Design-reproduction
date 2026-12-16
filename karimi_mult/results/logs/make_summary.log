@@ -1,0 +1,46 @@
+$ C:\Python314\python.exe C:\Users\DELL\Documents\Qoder\2026-12-16\paper-review-repro\karimi_mult\scripts/make_summary.py
+
+summary.json written
+{
+ "D1_ER": "MATCH (66.954% vs 66.9%)",
+ "D2_ER": "MATCH (94.446% vs 94.5%)",
+ "D1_MED": "MISMATCH (+18.7%: 353.70 vs 297.9); NED 5.44e-3 vs 4.58e-3",
+ "D2_MED": "MISMATCH (+4.6%: 428.53 vs 409.7); NED 6.59e-3 vs 6.30e-3",
+ "D1_NED": "MISMATCH (5.44e-3 vs 4.58e-3)",
+ "D2_NED": "MISMATCH (6.59e-3 vs 6.30e-3)",
+ "exact_match": false,
+ "all_errors_underestimates": true,
+ "overestimates_D1_D2": [
+  0,
+  0
+ ]
+}
+synth ratios ours: {
+ "D1": {
+  "delay_vs_dadda_pct": -30.502169869807815,
+  "area_vs_dadda_pct": -11.381490361301772,
+  "power_vs_dadda_pct": -5.843152047691946,
+  "PDP_vs_dadda_pct": -34.56303375416161,
+  "PDAP_vs_dadda_pct": -42.01073576015999
+ },
+ "D2": {
+  "delay_vs_dadda_pct": -34.531928084314934,
+  "area_vs_dadda_pct": -45.11343824218653,
+  "power_vs_dadda_pct": -40.16094555513643,
+  "PDP_vs_dadda_pct": -60.82452480237078,
+  "PDAP_vs_dadda_pct": -78.49792861173634
+ }
+}
+image means: {
+ "D1": {
+  "PSNR": 29.94703970202747,
+  "SSIM": 0.9685793373181575
+ },
+ "D2": {
+  "PSNR": 24.191765849227835,
+  "SSIM": 0.9272764532480676
+ }
+}
+table6 all match: True rtl xrun all pass: True
+
+[stderr]

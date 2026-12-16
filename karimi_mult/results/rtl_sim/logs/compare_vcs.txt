@@ -1,0 +1,4 @@
+mult_dadda_exact_8     bit_exact=PASS mismatches=0 (golden 65536 lines, rtl 65536 lines) exact_prod_mism=0
+mult_apx_d1            bit_exact=PASS mismatches=0 (golden 65536 lines, rtl 65536 lines) exact_prod_mism=43879
+mult_apx_d2            bit_exact=PASS mismatches=0 (golden 65536 lines, rtl 65536 lines) exact_prod_mism=61896
+ALL_BIT_EXACT_PASS

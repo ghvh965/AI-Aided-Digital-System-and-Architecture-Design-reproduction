@@ -1,0 +1,15 @@
+xrun: *N,CLEAN: Removing existing directory ./xcelium.d.
+	Top level design units:
+		comp_3_2_2_nocin
+		comp_2_3_2
+		comp_2_2_2
+		comp_1_2_2
+		ha
+		tb_mult
+xcelium> source /opt/eda/Cadence/XCELIUM2109/tools/xcelium/files/xmsimrc
+xcelium> run
+SIM_DONE VECTORS=65536 EXACT_MISMATCHES=59786 EXACT_PASS=0
+EXACT_CHECK FAIL
+Simulation complete via $finish(1) at time 65536 NS + 0
+./tb/tb_mult.v:47         $finish;
+xcelium> exit

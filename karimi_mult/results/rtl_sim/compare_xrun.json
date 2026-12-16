@@ -1,0 +1,170 @@
+{
+  "all_pass": true,
+  "results": {
+    "mult_apx_d1": {
+      "golden_lines": 65536,
+      "rtl_lines": 65536,
+      "compared": 65536,
+      "mismatches": 0,
+      "bit_exact_pass": true,
+      "exact_product_mismatches": 43879,
+      "first_mismatches": [],
+      "golden_sha256": "ba6662aecabdaf1b18bfd908308d4078a1de2644934c1993a2d3d4350cd0f44a",
+      "rtl_dump_sha256": "ba6662aecabdaf1b18bfd908308d4078a1de2644934c1993a2d3d4350cd0f44a"
+    },
+    "mult_apx_d2": {
+      "golden_lines": 65536,
+      "rtl_lines": 65536,
+      "compared": 65536,
+      "mismatches": 0,
+      "bit_exact_pass": true,
+      "exact_product_mismatches": 61896,
+      "first_mismatches": [],
+      "golden_sha256": "eee15e996b94debea973ad74ca9d9b4846e5e4e5c806204a5e035d363f7bdd39",
+      "rtl_dump_sha256": "eee15e996b94debea973ad74ca9d9b4846e5e4e5c806204a5e035d363f7bdd39"
+    },
+    "mult_apx_f10a": {
+      "golden_lines": 65536,
+      "rtl_lines": 65536,
+      "compared": 65536,
+      "mismatches": 0,
+      "bit_exact_pass": true,
+      "exact_product_mismatches": 46451,
+      "first_mismatches": [],
+      "golden_sha256": "b86d1ef50deda8795f3f158c87f88997b84c0f9b845c74375bb1cafd5761cc78",
+      "rtl_dump_sha256": "b86d1ef50deda8795f3f158c87f88997b84c0f9b845c74375bb1cafd5761cc78"
+    },
+    "mult_apx_f10b": {
+      "golden_lines": 65536,
+      "rtl_lines": 65536,
+      "compared": 65536,
+      "mismatches": 0,
+      "bit_exact_pass": true,
+      "exact_product_mismatches": 49989,
+      "first_mismatches": [],
+      "golden_sha256": "e3ec4fbad1f535b41a50c194a99381eeda43ef3146265e7f4f310e8eb677ba94",
+      "rtl_dump_sha256": "e3ec4fbad1f535b41a50c194a99381eeda43ef3146265e7f4f310e8eb677ba94"
+    },
+    "mult_apx_f10c": {
+      "golden_lines": 65536,
+      "rtl_lines": 65536,
+      "compared": 65536,
+      "mismatches": 0,
+      "bit_exact_pass": true,
+      "exact_product_mismatches": 53670,
+      "first_mismatches": [],
+      "golden_sha256": "cdc3c200b07b19ae7da273b7dd3952b1378ee58f1e2ce0ce92ba601ea956ee32",
+      "rtl_dump_sha256": "cdc3c200b07b19ae7da273b7dd3952b1378ee58f1e2ce0ce92ba601ea956ee32"
+    },
+    "mult_apx_f10d": {
+      "golden_lines": 65536,
+      "rtl_lines": 65536,
+      "compared": 65536,
+      "mismatches": 0,
+      "bit_exact_pass": true,
+      "exact_product_mismatches": 57059,
+      "first_mismatches": [],
+      "golden_sha256": "9f5420f19ad053174265ce617c411f641dc57c5b3334b36bdec63fe02c371d76",
+      "rtl_dump_sha256": "9f5420f19ad053174265ce617c411f641dc57c5b3334b36bdec63fe02c371d76"
+    },
+    "mult_apx_f10e": {
+      "golden_lines": 65536,
+      "rtl_lines": 65536,
+      "compared": 65536,
+      "mismatches": 0,
+      "bit_exact_pass": true,
+      "exact_product_mismatches": 59786,
+      "first_mismatches": [],
+      "golden_sha256": "1262c0b7255d5b18899d3542051b9ae41ed82a0b0d32cbc6a7d6cdce9501b664",
+      "rtl_dump_sha256": "1262c0b7255d5b18899d3542051b9ae41ed82a0b0d32cbc6a7d6cdce9501b664"
+    },
+    "mult_apx_f10g": {
+      "golden_lines": 65536,
+      "rtl_lines": 65536,
+      "compared": 65536,
+      "mismatches": 0,
+      "bit_exact_pass": true,
+      "exact_product_mismatches": 63280,
+      "first_mismatches": [],
+      "golden_sha256": "aedeec19e6c9fdc918676a2302012731f2fdc962ee0996ed1e150cf98147a56c",
+      "rtl_dump_sha256": "aedeec19e6c9fdc918676a2302012731f2fdc962ee0996ed1e150cf98147a56c"
+    },
+    "mult_apx_f8a": {
+      "golden_lines": 65536,
+      "rtl_lines": 65536,
+      "compared": 65536,
+      "mismatches": 0,
+      "bit_exact_pass": true,
+      "exact_product_mismatches": 46607,
+      "first_mismatches": [],
+      "golden_sha256": "25e9d5db23a679866460c1131a887255ac550aa6d7fc413d8c5bb78a86c3797b",
+      "rtl_dump_sha256": "25e9d5db23a679866460c1131a887255ac550aa6d7fc413d8c5bb78a86c3797b"
+    },
+    "mult_apx_f8b": {
+      "golden_lines": 65536,
+      "rtl_lines": 65536,
+      "compared": 65536,
+      "mismatches": 0,
+      "bit_exact_pass": true,
+      "exact_product_mismatches": 45926,
+      "first_mismatches": [],
+      "golden_sha256": "3d0c6e18fddfdf1ad36cbc9cb0c8b2879be9411e2231f8b581d381e85327d9a4",
+      "rtl_dump_sha256": "3d0c6e18fddfdf1ad36cbc9cb0c8b2879be9411e2231f8b581d381e85327d9a4"
+    },
+    "mult_apx_f8c": {
+      "golden_lines": 65536,
+      "rtl_lines": 65536,
+      "compared": 65536,
+      "mismatches": 0,
+      "bit_exact_pass": true,
+      "exact_product_mismatches": 45054,
+      "first_mismatches": [],
+      "golden_sha256": "63c3018fc246981414dcd20d91731aeb64258c84cd703f79c6405eeff53c448c",
+      "rtl_dump_sha256": "63c3018fc246981414dcd20d91731aeb64258c84cd703f79c6405eeff53c448c"
+    },
+    "mult_apx_f8e": {
+      "golden_lines": 65536,
+      "rtl_lines": 65536,
+      "compared": 65536,
+      "mismatches": 0,
+      "bit_exact_pass": true,
+      "exact_product_mismatches": 46127,
+      "first_mismatches": [],
+      "golden_sha256": "46f683a4b28372946fdc01044e16fd7aa421e8116162ce3a076fcc76785c050e",
+      "rtl_dump_sha256": "46f683a4b28372946fdc01044e16fd7aa421e8116162ce3a076fcc76785c050e"
+    },
+    "mult_apx_f8f": {
+      "golden_lines": 65536,
+      "rtl_lines": 65536,
+      "compared": 65536,
+      "mismatches": 0,
+      "bit_exact_pass": true,
+      "exact_product_mismatches": 45221,
+      "first_mismatches": [],
+      "golden_sha256": "1a5880bb6030871e829be0ba72ddf62ce14814e0f0b035949d4b3f694b8a4977",
+      "rtl_dump_sha256": "1a5880bb6030871e829be0ba72ddf62ce14814e0f0b035949d4b3f694b8a4977"
+    },
+    "mult_apx_f8g": {
+      "golden_lines": 65536,
+      "rtl_lines": 65536,
+      "compared": 65536,
+      "mismatches": 0,
+      "bit_exact_pass": true,
+      "exact_product_mismatches": 43265,
+      "first_mismatches": [],
+      "golden_sha256": "86ba195e0660752e83b252c6c832aaa1507757a245a009f0484776e013f9314c",
+      "rtl_dump_sha256": "86ba195e0660752e83b252c6c832aaa1507757a245a009f0484776e013f9314c"
+    },
+    "mult_dadda_exact_8": {
+      "golden_lines": 65536,
+      "rtl_lines": 65536,
+      "compared": 65536,
+      "mismatches": 0,
+      "bit_exact_pass": true,
+      "exact_product_mismatches": 0,
+      "first_mismatches": [],
+      "golden_sha256": "4eb94fdb153aef010fb7f4c1ed49fa5f16b2eb08b886fb6c0851b9bd3c88c2a4",
+      "rtl_dump_sha256": "4eb94fdb153aef010fb7f4c1ed49fa5f16b2eb08b886fb6c0851b9bd3c88c2a4"
+    }
+  }
+}
