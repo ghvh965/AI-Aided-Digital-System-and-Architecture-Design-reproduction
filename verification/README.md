@@ -58,8 +58,8 @@
 
 | 编号 | 判据摘要 | 仓库内证据 | 状态 |
 |---|---|---|---|
-| D1 | 评审 PPT 不超过 10 页 | `slides/Review_team12.pptx`（PDF 版 `slides/Review_team12.pdf`、`slides/render/slide_01..10.png`）；`build_ppt.py --strict` 计页日志 | 已落盘并同步最终结果：`SLIDE_COUNT: 10`、`LAYOUT_ISSUES: 0`、PDF 10 页、渲染 10 张；待复审 |
-| D2 | 幻灯片每个数字均出现在仓库 `results/` 且一致 | 数字与 `maestro_lite/results/summary.json`、`karimi_mult/results/summary.json` 对照表 | 已按最终结果同步（见 `slides/README.md` 与 `slides/build_ppt.py`）；待复审 |
+| D1 | 评审 PPT 不超过 10 页 | `slides/Review_team12.pptx`（PDF 版 `slides/Review_team12.pdf`、`slides/render/slide_01..10.png`）；`build_ppt_swiss.py --export --strict` 计页日志（主版本为 Swiss 风，旧卡片风留档 `slides/classic_card/`） | 已落盘并同步最终结果：`SLIDE_COUNT: 10`、`LAYOUT_ISSUES: 0`、PDF 10 页、渲染 10 张；待复审 |
+| D2 | 幻灯片每个数字均出现在仓库 `results/` 且一致 | 数字与 `maestro_lite/results/summary.json`、`karimi_mult/results/summary.json` 对照表 | 已按最终结果同步（见 `slides/README.md`、`slides/build_ppt_swiss.py` 与 `verification/final_ppt_swiss_audit.md`） |
 | D3 | 全新克隆按 README 命令逐条重放成功 | 重放日志、签核记录 | 待签核 |
 | D4 | 引用与链接有效（MAESTRO DOI 10.1145/3352460.3358252、Karimi DOI 10.1002/cta.3613、arXiv 编号） | `docs/references.md`（2026-12-16 经 Crossref、arXiv、curl 核查） | 已完成核查 |
 | D5 | 仓库卫生：无本机绝对路径、无密钥、不重新分发论文 PDF / 文本、不提交 `__pycache__` 与 EDA 临时文件 | `.gitignore`（排除 `papers/*.pdf`、`papers/*.txt`、`__pycache__/`、`*.pyc`、`xcelium.d/`、`*.history` 等） | 规则已配置；提交前扫描待签核 |
