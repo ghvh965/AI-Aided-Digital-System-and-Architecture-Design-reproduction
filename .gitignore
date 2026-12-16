@@ -16,3 +16,5 @@ INCA_libs/
 *.bak
 .DS_Store
 Thumbs.db
+# generated submission archives
+submission/
