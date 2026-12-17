@@ -73,7 +73,7 @@ karimi_mult/
 ## 3. 环境
 
 - 本地：Windows + Python 3.14.4；numpy 2.4.6、scipy 1.18.0、matplotlib 3.10.9、Pillow 12.2.0、scikit-image 0.26.0、PyMuPDF（读取 PDF 矢量图）。
-- XLAB 节点：`ssh -p 11136 s2400012891@10.129.70.17`（每条 EDA 命令前置 `source /etc/profile.d/eda.sh`）。
+- XLAB 节点：`ssh -p 11136 xlab-user@xlab-host`（每条 EDA 命令前置 `source /etc/profile.d/eda.sh`）。
   - Cadence Xcelium 21.09 (`xrun`)，Synopsys VCS Q-2020.03-SP2-7 (`vcs`)，Cadence Genus 19.17 (`genus`)。
   - GPDK045 库：`~/ai-design-2026/lab2/lab2_2/build/dse/lib/aiarch_lab2_2.lib`
     （由 `/opt/eda/Cadence/INNOVUS211/.../GPDK045/timing/typical.lib` 派生，typical corner，1.2 V，25 °C，477 cells；manifest 见同目录 `library_manifest.json`）。
@@ -242,7 +242,7 @@ genus -no_gui -files scripts/synth_genus.tcl -log run_d1/genus
 ## 8. 新发现（New findings）
 
 ### 8.1 单边偏差与常值偏置修正
-- 全部 14 个近似变体（精确 Dadda 参照 ED≡0）在全部 65536 输入上 **100% 只低估**（exact−approx ≥ 0，过估计=0；D1 mean signed=+353.70，std 500.56；D2 mean=+428.53，std 502.17），与压缩器单元性质一致；论文 Table 1 的 ED 符号（inexact−exact）与式 (3) 相反。
+- 全部 14 个近似变体（精确 Dadda 参照 ED≡0）在全部 65536 输入上 **均未出现过估计**（exact−approx ≥ 0，过估计=0；D1 mean signed=+353.70，std 500.56；D2 mean=+428.53，std 502.17），与压缩器单元性质一致；论文 Table 1 的 ED 符号（inexact−exact）与式 (3) 相反。
 - 给近似乘积加常值 b（`approx' = approx + b`）：MED 在 b=median(ED) 处最小——D1 b=256 时 MED 353.7→319.7（**−9.6%**），但 ER 66.95%→86.5%（原先精确的结果变成偏差 256）；D2 b≈246–248 时 MED 428.5→321.6（**−25.0%**），ER 94.45%→99.7%。
 - 图像应用验证：不做 DC 补偿直接改乘积，25 个 tap 的偏置累加使模糊图偏移 ~25b/273 灰阶，PSNR 崩塌（D1 29.95→21.09 dB，SSIM 0.969→0.724 @b=256）；若在分子处减去 25b 做 DC 补偿，锐化结果与未修正时**完全相同**（29.95 dB / 0.969）。说明：固定偏置修正在纯误差指标上"免费"改善 MED，但在卷积/模糊类应用中偏置被 25 个 tap 相干累加，必须付出补偿逻辑，且对图像质量没有净收益——误差的*图样*而非仅均值决定应用效果。
 

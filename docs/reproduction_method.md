@@ -39,7 +39,7 @@
 
 XLAB 节点（仅 Karimi 的 RTL 仿真与综合需要）：
 
-- 登录：`ssh -p 11136 s2400012891@10.129.70.17`，每条 EDA 命令前先执行 `source /etc/profile.d/eda.sh`。
+- 登录：`ssh -p 11136 xlab-user@xlab-host`，每条 EDA 命令前先执行 `source /etc/profile.d/eda.sh`。
 - 工具：Cadence Xcelium 21.09（`xrun`）、Synopsys VCS Q-2020.03-SP2-7（`vcs`）、Cadence Genus 19.17（`genus`）。
 - 工艺库：GPDK045 typical corner，1.2 V，25 °C，文件 `~/ai-design-2026/lab2/lab2_2/build/dse/lib/aiarch_lab2_2.lib`（由 GPDK045 `typical.lib` 派生，477 cells）。
 - 节点工作目录：`~/karimi_repro`（`sim_work` 用于 RTL 仿真，`synth` 用于综合）；未改动 `~/ai-design-2026/lab2/lab2_2` 下的任何 lab 文件。

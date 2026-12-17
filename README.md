@@ -1,6 +1,25 @@
-# AI 辅助数字系统与体系结构设计：论文 Review 与复现（第12组）
+# 数字电路与芯片架构论文评述及 AI 复现
 
-第12组课程作业，内容包括两篇论文的 review（书面阅读报告与不超过 10 页的评审 PPT）以及 AI 辅助完成的复现。两篇论文一篇在体系结构层做 DNN 数据流解析建模，一篇在电路与门级做 8-bit 近似乘法器设计。
+**公开复现版**
+
+选取 MAESTRO（MICRO 2019）与 Karimi 等（IJCTA 2023）两篇论文，分别复现数据流模型和近似乘法器。Codex 辅助完成实验复现、结果核验与报告整理。
+
+## 快速运行
+
+解压后在本目录打开终端，推荐使用 Python 3.11–3.14 和独立虚拟环境。首次安装依赖需要联网。
+
+```bash
+python -m pip install -r requirements.txt
+python run_all.py
+```
+
+脚本依次执行两个项目。有一步失败就返回非零退出码。成功时依次显示 `ALL TESTS PASSED`、`ALL LOCAL STEPS DONE` 和 `BOTH LOCAL REPRODUCTIONS PASSED`。在 Windows、Python 3.14 环境中，两项合计通常约 40 秒，实际耗时取决于硬件。
+
+- **MAESTRO** 的测试与结果见 `maestro_lite/results/summary.json`。卷积核周期采用 RTL 状态机白盒复算。
+- **近似乘法器** 的误差和图像指标见 `karimi_mult/results/summary.json`。D1、D2 的 MED 分别比论文高 18.7% 和 4.6%。
+- **演示文稿** 见 [10 页 PPTX](slides/Review_team12.pptx) 和 [PDF](slides/Review_team12.pdf)。
+
+本地运行使用随包提供的图结构与综合报告，无需论文 PDF 或 EDA 许可证。它会重新生成模型结果、RTL 和黄金向量，并解析已有综合报告。若需保留提交快照，请在解压副本中运行。节点仿真与重新综合见第 3 节。历史复核记录中的文件名及哈希对应当时的版本。公开版已隐去个人信息。运行节点命令时，请将 xlab-user、xlab-host 和端口替换为自己的登录参数。
 
 - 仓库地址（SSH）：`git@github.com:ghvh965/AI-Aided-Digital-System-and-Architecture-Design-reproduction.git`
 - 仓库地址（HTTPS）：https://github.com/ghvh965/AI-Aided-Digital-System-and-Architecture-Design-reproduction
@@ -35,7 +54,7 @@
 ### 3.1 环境要求
 
 - 本地：Python 3.10+（Karimi 复现实测使用 Windows + Python 3.14.4），依赖 numpy、scipy、matplotlib、Pillow、scikit-image；`karimi_mult/scripts/extract_figures.py` 另需 PyMuPDF。参考版本：numpy 2.4.6、scipy 1.18.0、matplotlib 3.10.9、Pillow 12.2.0、scikit-image 0.26.0。
-- 节点（可选）：XLAB 节点 `ssh -p 11136 s2400012891@10.129.70.17`，登录后每条 EDA 命令前先执行 `source /etc/profile.d/eda.sh`。工具为 Cadence Xcelium 21.09（`xrun`）、Synopsys VCS Q-2020.03-SP2-7（`vcs`）、Cadence Genus 19.17（`genus`）；GPDK045 库 `~/ai-design-2026/lab2/lab2_2/build/dse/lib/aiarch_lab2_2.lib`（typical corner，1.2 V，25 °C，477 cells）。
+- 节点（可选）：XLAB 节点 `ssh -p 11136 xlab-user@xlab-host`，登录后每条 EDA 命令前先执行 `source /etc/profile.d/eda.sh`。工具为 Cadence Xcelium 21.09（`xrun`）、Synopsys VCS Q-2020.03-SP2-7（`vcs`）、Cadence Genus 19.17（`genus`）；GPDK045 库 `~/ai-design-2026/lab2/lab2_2/build/dse/lib/aiarch_lab2_2.lib`（typical corner，1.2 V，25 °C，477 cells）。
 - 本地复现不需要联网，脚本不使用未固定种子的随机过程（结果可重复）。`karimi_mult/run_all.py` 第 0 步会在 `papers/karimi_approx_mult_arxiv2107.11881.pdf` 存在时重新解码论文矢量图；论文 PDF 不在仓库内分发，若本机没有该 PDF，脚本会自动跳过第 0 步并直接使用仓库内已保存的解码结果（`results/fig_vector_decode.json`、`fig_structures.json`），其余步骤照常运行。
 
 ### 3.2 MAESTRO（本地 Python，约 3-4 秒）
@@ -85,7 +104,7 @@ python scripts/make_summary.py       # results/summary.json
 `karimi_mult/tb/tb_mult.v` 对每个变体穷举 65536 组输入；`tb/run_sim.sh` 在节点上对 15 个 RTL 设计（14 个近似变体 + 精确 Dadda 基线）运行 Xcelium，对 Dadda、Design #1、Design #2 加跑 VCS，并用 `scripts/compare_golden.py` 与 Python 黄金向量逐行比较。节点工作目录为 `~/karimi_repro/sim_work`（见 `tb/run_sim.sh` 头部注释）。
 
 ```bash
-# 本地：同步到节点 scratch 目录（<node> 换成 s2400012891@10.129.70.17；布局见 tb/run_sim.sh 头部注释）
+# 本地：同步到节点 scratch 目录（<node> 换成 xlab-user@xlab-host；布局见 tb/run_sim.sh 头部注释）
 ssh -p 11136 <node> 'mkdir -p ~/karimi_repro/sim_work/{rtl/generated,tb,scripts,golden}'
 scp -P 11136 rtl/*.v <node>:karimi_repro/sim_work/rtl/
 scp -P 11136 rtl/generated/*.v <node>:karimi_repro/sim_work/rtl/generated/
@@ -93,7 +112,7 @@ scp -P 11136 tb/tb_mult.v tb/run_sim.sh <node>:karimi_repro/sim_work/tb/
 scp -P 11136 scripts/compare_golden.py <node>:karimi_repro/sim_work/scripts/
 scp -P 11136 results/rtl_sim/golden/*.txt <node>:karimi_repro/sim_work/golden/
 # 节点上：
-ssh -p 11136 s2400012891@10.129.70.17
+ssh -p 11136 xlab-user@xlab-host
 source /etc/profile.d/eda.sh
 cd ~/karimi_repro/sim_work && bash tb/run_sim.sh
 ```
@@ -169,7 +188,7 @@ python scripts/parse_synth.py
 
 | 项目 | 结果 |
 |---|---|
-| Table 1 压缩器 | 32 组、48/128 出错、ED∈{2,4}（44/128 与 4/128）、MEDC 13/16 = 0.8125、max error 10、NEDC 13/160 = 0.08125，与论文完全一致，全部低估 |
+| Table 1 压缩器 | 32 组、48/128 出错、ED∈{2,4}（44/128 与 4/128）、MEDC 13/16 = 0.8125、实测最大绝对误差 4，归一化分母 10、NEDC 13/160 = 0.08125，与论文一致，非零误差均为低估 |
 | Table 6 派生压缩器 | 8 个 NEDC 全部一致：0.08125 / 0.0555 / 0.03125 / 0.10156 / 0.07143 / 0.13542 / 0.1 / 0.0625 |
 | Table 4 精度 | ER 数值匹配：D1 66.954%（论文 66.9%），D2 94.446%（论文 94.5%），但 ER 在不同 PP 分配间跨度约 5–6 pp，不构成分配正确性的强证据；MED 偏高：D1 353.70 对 297.9（+18.7%），D2 428.53 对 409.7（+4.6%）；NED 5.44e-3 / 6.59e-3 对 4.58e-3 / 6.30e-3；过估计次数 0 |
 | RTL 穷举 | 15 个 RTL 设计（14 个近似变体 + 精确 Dadda 基线）Xcelium 各 65536 向量逐位一致（0 mismatch），VCS 对 Dadda / D1 / D2 同样通过；Dadda 精确失配 0，D1 精确失配 43879（= 66.954% × 65536） |
@@ -179,7 +198,7 @@ python scripts/parse_synth.py
 
 新发现（论文未给出的定量结果）：
 
-- 单边低估：全部 14 个近似变体（+ 精确 Dadda 参照，ED≡0，不参与统计）在全部 65536 输入对上 100% 只低估（过估计 0）；D1 有符号误差均值 353.70，D2 为 428.53。
+- 单边低估：全部 14 个近似变体（+ 精确 Dadda 参照，ED≡0，不参与统计）在全部 65536 输入对上 没有出现过估计，非零误差均为低估；D1 有符号误差均值 353.70，D2 为 428.53。
 - 常值偏置修正：`b = median(ED)` 可降 MED 但抬高 ER。D1 取 b=256 时 MED 353.7→319.7（−9.6%），ER 66.95%→86.54%；D2 取 b≈246-248 时 MED 428.5→321.6（−25.0%），ER 94.45%→99.7%。图像上无净收益：不做 DC 补偿直接加偏置时 D1 PSNR 29.95→21.09 dB、SSIM 0.969→0.724（b=256）；在分子处做 DC 补偿后与未修正结果相同（29.95 dB）。
 - 误差图样比全局 MED 更能解释图像质量：14 个近似变体上核加权 MED 与平均 PSNR 的 Spearman 相关最强，为 −0.824（p=0.0003），强于全局 MED/NED（−0.675，p=0.0081）、ER（−0.248，p=0.392）、MED_small_0_41（−0.064）与 MaxED（+0.586）；D1 与 D2 全局 MED 仅差 1.21 倍，核加权 MED 差 1.44 倍（165.4 对 237.9），相对误差在小操作数区为 9.8% 对 26.3%，对应 PSNR 29.95 对 24.19 dB。
 - PP 分配敏感性解释 MED 不匹配：论文未规定三角图上的点与物理部分积 `A_i·B_j` 的对应关系。8192 种逐列方向掩码下 D1 的 MED 在 280–354 之间、ER 在 61.86–66.95% 之间；已实现脚本的系统搜索（1024 种 Cin 级联开关、8192 种方向掩码、60 组随机分配、第 2 级级联开关、140 个单交换与完整两交换邻域共 9534 个唯一两交换分配）与独立复核 `research/karimi_golden_check.md` 均未找到同时匹配论文 D1 MED=297.9 与 ER=66.9 的分配；60 组随机分配下 D1/D2 的 MED 相关系数 0.999，D2−D1 的 MED 差 74.8–79.4，而论文为 111.8（证据见 `results/golden_gate_debug.json`）。
@@ -219,7 +238,7 @@ python scripts/parse_synth.py
 - 诚实声明：README 与子目录文档中的每个数字都来自 `maestro_lite/results/summary.json`、`karimi_mult/results/summary.json` 及对应结果文件；论文没有给出的公式、常数与结构均标注为假设，未冒充论文原文。
 - 未复现内容：MAESTRO 的 Table 5、Fig.13 DSE、NVDLA 2.16× / 10.6× / 65% 等数字，以及 Fig.10-13 的绝对值；Karimi 的 Table 4 MED/NED、论文引用的 [13]-[21] 对比乘法器及其图像结果、6:2 精确基线。原因见上表与各子 README。
 - 论文 PDF：`papers/` 下的 PDF 与文本抽取是本机工作副本，`.gitignore` 已排除，本仓库不重新分发出版社或 arXiv PDF；需要原文请使用 `docs/references.md` 中的 DOI 与 arXiv 链接。
-- 代码许可：本仓库未附带 LICENSE 文件，复现代码与文档版权归第 12 组作者所有，仅用于本课程作业与评审。MAESTRO 官方仓库为 MIT 许可（https://github.com/maestro-project/maestro），本仓库未使用其源码，仅依据论文与自写摘要重写；Karimi 等未公开代码仓库。
+- 代码许可：本仓库未附带 LICENSE 文件，复现代码与文档版权归原作者所有，仅用于本课程作业与评审。MAESTRO 官方仓库为 MIT 许可（https://github.com/maestro-project/maestro），本仓库未使用其源码，仅依据论文与自写摘要重写；Karimi 等未公开代码仓库。
 - AI 使用声明：本仓库的代码、文档与评审 PPT 在 AI 工具辅助下生成，生成内容经独立评审员与工具闸门检查；凡是工具未通过或与论文不一致的结果均如实保留在结果文件与对照表中。
 
 ## 9. 参考链接

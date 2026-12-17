@@ -12,33 +12,30 @@ from swiss_common import (
 def s01_cover(prs):
     s = new_slide(prs, bg=IKB)
     add_text(s, ML, 0.60, 6.0, 0.2, "PAPER REVIEW × AI REPRODUCTION", size=10.5, color=WHITE, spc=1.8)
-    add_text(s, 7.0, 0.60, RIGHT - 7.0, 0.2, "第 12 组 · 2026-12-16", size=10.5, color=WHITE,
+    add_text(s, 7.0, 0.60, RIGHT - 7.0, 0.2, "MAESTRO  /  KARIMI", size=10.5, color=WHITE,
              spc=1.4, align=PP_ALIGN.RIGHT)
     rule(s, ML, 1.02, CW, WHITE, 0.75)
     vrule(s, 7.95, 1.02, 5.40, WHITE, 0.75)
-    # oversized tone-on-tone "12" watermark on the right panel
-    add_text(s, 7.75, 1.50, 4.833, 4.41, "12", size=280, color=IKB_TINT, bold=True, font=FONT_LAT,
+    # oversized tone-on-tone "AI" watermark on the right panel
+    add_text(s, 7.75, 1.50, 4.833, 4.41, "AI", size=245, color=IKB_TINT, bold=True, font=FONT_LAT,
              align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.BOTTOM, line=0.9, name="watermark")
     add_text(s, ML, 1.64, 7.0, 1.80,
-             [P("数字电路与芯片架构论文", line=1.12), P("review 与 AI 复现", line=1.12)],
+             [P("数字电路与芯片架构", line=1.12), P("论文评述与 AI 复现", line=1.12)],
              size=42, color=WHITE, bold=True, name="cover_title")
     rule(s, ML, 3.60, 6.65, WHITE, 0.75)
     add_text(s, ML, 3.78, 6.8, 0.22, "01 ｜ MAESTRO（MICRO 2019）", size=11, color=WHITE, bold=True, spc=1.2)
     add_text(s, ML, 4.00, 6.8, 0.3, "DNN 数据流统一表示；复用 / 性能 / 成本解析模型 + DSE", size=14, color=WHITE)
     add_text(s, ML, 4.44, 6.8, 0.22, "02 ｜ Karimi et al.（IJCTA 2023）", size=11, color=WHITE, bold=True, spc=1.2)
     add_text(s, ML, 4.66, 6.8, 0.3, "多列非精确压缩器 + 两级 8×8 近似乘法器 + 图像锐化", size=14, color=WHITE)
-    add_text(s, ML, 5.28, 6.9, 0.34, "结构可精确复现 · 数值复现有边界 · 工具即裁判", size=16.5, color=WHITE, bold=True)
-    add_text(s, ML, 6.32, 1.15, 0.32, "第 12 组", size=18, color=WHITE, bold=True)
-    add_text(s, 1.98, 6.37, 1.8, 0.28, "2026-12-16", size=14, color=WHITE)
+    add_text(s, ML, 5.28, 6.9, 0.34, "从数据复用到乘法误差，哪些结论可以复现？", size=16.5, color=WHITE, bold=True)
+    add_text(s, ML, 6.32, 1.15, 0.32, "公开版", size=18, color=WHITE, bold=True)
+    add_text(s, 1.98, 6.37, 1.8, 0.28, "2026-12", size=14, color=WHITE)
     add_text(s, ML, 6.78, 8.6, 0.2,
              "仓库 github.com/ghvh965/AI-Aided-Digital-System-and-Architecture-Design-reproduction",
              size=9.5, color=WHITE)
     footer(s, 1, dark=True)
-    notes(s, "开场先说明这是一次论文 review 与 AI 复现的合并汇报：论文一 MAESTRO 在体系结构层，论文二 Karimi 等在电路层。"
-             "三句话定调——结构可以精确复现，数值复现有边界，工具输出才是裁判。全程 10 页，约 10 分钟。")
+    notes(s, "本次评述选取了两篇论文。MAESTRO 研究数据流如何影响加速器的复用与开销，Karimi 等研究近似乘法如何影响电路和图像质量。复现时分别检查了结构、数值和应用表现。")
 
-
-# ---------------------------------------------------------------- slide 02 --
 def s02_agenda(prs):
     s = new_slide(prs)
     header(s, "01 — 选题与流程", "四步看懂本次 review 与复现的范围与方法")
@@ -63,11 +60,11 @@ def s02_agenda(prs):
     ])
 
     steps = [
-        ("规划   ", "读论文 + digest，定稿 spec / vPlan 与门限。"),
-        ("生成   ", "独立 generator 写模型 / RTL / 图，不自审。"),
-        ("工具裁判   ", "黄金模型穷举 · Xcelium / VCS 65,536 向量 · Genus。"),
-        ("独立 reviewer   ", "分角色只读审计，逐条给证据与严重级。"),
-        ("签核   ", "全新克隆核验门限，BLOCKER / MAJOR 清零。"),
+        ("规划   ", "从原论文提取比较指标。"),
+        ("生成   ", "用 AI 编写模型和 RTL。"),
+        ("测试   ", "黄金模型穷举 · Xcelium / VCS 65,536 向量 · Genus。"),
+        ("核验   ", "复算指标，核对原始日志。"),
+        ("复跑   ", "用干净副本运行两个项目。"),
     ]
     add_text(s, xs[1], 2.86, bw, 2.95,
              [PR([(a, {"color": IKB, "bold": True}), (b, {})], size=BS, color=GREY, line=BL,
@@ -96,7 +93,7 @@ def s02_agenda(prs):
 
     rule(s, ML, 6.20, CW, RULE, 0.75)
     add_text(s, ML, 6.38, CW, 0.32,
-             "角色隔离：Planner 不写实现 · Generator 不自审 · Reviewer 不改产物；只认工具输出与可追溯证据。",
+             "Codex 辅助完成实验复现、结果核验与报告整理。原始数据和运行脚本随代码提交。",
              size=15, color=INK)
     footer(s, 2)
     notes(s, "先用一页交代范围：两篇论文、五段复现流程、一个按证据分目录的仓库，以及本地 EDA 环境。"

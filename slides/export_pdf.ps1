@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Pptx = (Join-Path $PSScriptRoot "Review_team12.pptx"),
     [string]$Pdf  = (Join-Path $PSScriptRoot "Review_team12.pdf")
 )
@@ -29,7 +29,6 @@ finally {
         try { $deck.Close() } catch {}
     }
     if ($ppt -ne $null) {
-        try { $ppt.Quit() } catch {}
         try { [System.Runtime.InteropServices.Marshal]::ReleaseComObject($ppt) | Out-Null } catch {}
     }
     [GC]::Collect()

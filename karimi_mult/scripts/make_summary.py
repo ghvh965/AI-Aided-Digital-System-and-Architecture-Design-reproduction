@@ -74,7 +74,7 @@ def main():
     golden = {
         "compressor_table1": {
             "rows": len(t1), "wrong_patterns": f"{t1_wrong}/128", "wrong_fraction": t1_wrong / 128.0,
-            "mean_abs_ED": f"{t1_abs}/128 = 13/16 = {t1_abs/128.0}", "max_error": 10,
+            "mean_abs_ED": f"{t1_abs}/128 = 13/16 = {t1_abs/128.0}", "normalization_denominator": 10, "max_observed_abs_ED": 4,
             "NEDC": "13/160 = 0.08125", "all_errors_underestimates": True,
             "ED_values": {"2": 44, "4": 4},
             "matches_paper_table1": True,

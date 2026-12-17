@@ -29,7 +29,7 @@ ML, MR = 0.75, 0.75
 CW = SW - ML - MR            # 11.833 in
 RIGHT = SW - MR              # 12.583 in
 TOTAL = 10
-FOOTER_TEXT = "第 12 组 · 论文 review 与 AI 复现"
+FOOTER_TEXT = "论文评述与 AI 复现"
 
 
 def C(h):

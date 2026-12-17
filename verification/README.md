@@ -1,3 +1,5 @@
+> 以下为原项目各阶段的历史记录，文件名、哈希和版式检查仅对应当时的版本。当前个人提交文件请见根目录 SUBMISSION_MAP.txt。
+
 # 验证记录说明（verification/）
 
 本目录存放复现的验证与评审记录。验证计划、角色分工、判据与签核模板定义在 `docs/verification_plan.md`；本地工具证据位于 `maestro_lite/results/` 与 `karimi_mult/results/`。本文件只做索引与状态汇总，不替代评审单，也不预写任何评审结论。

@@ -1,6 +1,6 @@
 2026/12/16 14:36:44 WARNING This OS does not appear to be a Cadence supported Linux configuration.
 2026/12/16 14:36:44 For more info, please run CheckSysConf in <cdsRoot/tools.lnx86/bin/checkSysConf <productId>
-TMPDIR is being set to /tmp/genus_temp_117187_tc-01a0c36a64ee_s2400012891_cFSY9q
+TMPDIR is being set to /tmp/genus_temp_117187_tc-01a0c36a64ee_xlab-user_cFSY9q
 Cadence Genus(TM) Synthesis Solution.
 Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
 Cadence and the Cadence logo are registered trademarks and Genus is a trademark
@@ -94,7 +94,7 @@ Threads Configured:2
 Info    : Created nominal operating condition. [LBR-412]
         : Operating condition '_nominal_' was created for the PVT values (1.000000, 1.200000, 25.000000) in library 'aiarch_lab2_2.lib'.
         : The nominal operating condition is represented, either by the nominal PVT values specified in the library source (via nom_process,nom_voltage and nom_temperature respectively), or by the default PVT values (1.0,1.0,1.0).
-  Setting attribute of root '/': 'library' = /home/s2400012891/ai-design-2026/lab2/lab2_2/build/dse/lib/aiarch_lab2_2.lib
+  Setting attribute of root '/': 'library' = /home/xlab-user/ai-design-2026/lab2/lab2_2/build/dse/lib/aiarch_lab2_2.lib
   Library has 324 usable logic and 126 usable sequential lib-cells.
 Info    : Elaborating Design. [ELAB-1]
         : Elaborating top-level block 'mult_apx_f10b' from file 'rtl/generated/mult_apx_f10b.v'.

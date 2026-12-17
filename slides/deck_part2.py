@@ -55,62 +55,20 @@ def s04_paper1_repro(prs):
 # ---------------------------------------------------------------- slide 05 --
 def s05_paper1_diff(prs):
     s = new_slide(prs)
-    header(s, "04 — PAPER 1 · 差异与 LAB2", "复用与自适应存在缺口，lab2 白盒复算给出可解释的 9/9")
+    header(s, "04  /  MAESTRO    论文对照与卷积实验", "自适应策略降低了运行时间和能耗，降幅与论文有差异", title_size=26)
+    label(s, ML, 1.65, 5.7, "数据流对照", size=13)
+    rows=[["比较指标","原论文","本次复现"],["早层激活复用比","5.8×","2.0×"],["早层权重复用比","15.17×","0.028×"],["自适应运行时间","−37%","−13.0%"],["自适应能耗","−10%","−12.1%"]]
+    table(s, ML, 2.09, [2.62,1.45,1.49], [0.46]*5, rows, size=13,head_color=GREY,name="compare_table")
+    add_text(s, ML, 4.64, 5.57, 0.86, "复用比按 YR-P / KC-P 计算。早层权重复用的方向与论文相反，分块尺寸和跨簇多播假设会影响结果。",size=13,line=1.35,color=GREY)
+    label(s, 6.71, 1.65, 5.9, "Lab 2 卷积核的面积与周期",size=13)
+    picture(s, ASSETS / "fig_lab2_pareto.png", 6.71, 2.03, w=5.82)
+    add_text(s,6.71,4.68,5.87,0.96,"按 RTL 状态机白盒复算，9/9 组周期与实测一致。仅按峰值吞吐量估算，周期平均低估 30.6%。",size=13,line=1.35,color=GREY)
+    rule(s,ML,5.79,CW,RULE,0.9)
+    add_text(s,ML,6.02,CW,0.41,"TK9 最快（150 拍），OVL 的面积与周期乘积最低（10.04M，TK9 为 14.26M）。",size=16,bold=True,color=IKB)
+    add_text(s,ML,6.48,CW,0.29,"这项白盒复算不构成独立预测。实验没有测量单帧能量，无法据此判断哪种配置最节能。",size=12,color=GREY)
+    footer(s,5)
+    notes(s,"自适应运行时间的降幅小于论文，能耗降幅略大。晚层激活复用差 100%，权重复用差 −91.7%，未复现论文小于 11% 的差距。右侧单独分析 Lab 2 的 9 个配置，OVL 用 303 拍完成一帧，面积 33,151 平方微米。TK9 只需 150 拍，面积约 95,090 平方微米。ADP 为面积乘以周期数。数据见 maestro_lite/results/dataflow_eval.json 和 lab2_validation.csv。")
 
-    # left — honest comparison table
-    rows = [
-        [P("项目", color=GREY), P("论文", color=GREY), P("本复现", color=GREY), P("判定", color=GREY)],
-        ["Tier-0 结构", "Fig. 4/5/6、Table 1/2",
-         [P("4 步 / 72 MAC；A–F 一致；"), P("15,552 MAC、36 项全一致")],
-         P("精确", color=IKB, bold=True)],
-        ["趋势吻合", [P("晚层 C-P 能量最高、"), P("L2 主导；YX-P 带宽前二")],
-         "C-P 17.4 vs 5.6–7.4（L2 0.69）；YX-P 3/5 层 bw_req 最高；adaptive 同向",
-         P("一致", color=IKB, bold=True)],
-        ["早层复用", "YR-P/KC-P：激活 5.8×、filter 15.17×", "激活 2.0×；反向 filter 0.028×",
-         P("部分 / 不一致", color=INK, bold=True)],
-        ["晚层复用", "YR-P 与 KC-P 差 <11%", "激活 +100%、filter −91.7%", P("不一致", color=INK, bold=True)],
-        ["自适应", "runtime −37%、能量 −10%", "runtime −13.0%、能量 −12.1%",
-         P("方向一致", color=IKB, bold=True)],
-        ["差异原因", "缺公式、常数、tile 尺寸与跨簇多播", "按文字定义 + 显式假设；不硬凑 5.8× 等数值",
-         P("缺口", color=INK, bold=True)],
-    ]
-    table(s, ML, 1.66, [0.90, 1.88, 2.54, 0.73], [0.28, 0.46, 0.46, 0.46, 0.40, 0.40, 0.46], rows,
-          size=9.5, head_size=9.5, head_color=GREY, line=1.14, pad_l=0.08, pad_r=0.06, name="compare_table")
-    add_text(s, ML, 4.76, 6.05, 0.3, "差异来自定义与缺失参数，不是实现误差", size=13.5, color=INK, bold=True)
-    add_text(s, ML, 5.10, 6.05, 0.95, [
-        P("晚层：YR-P 每有效簇仅 1 行 Y'，权重复用 12；KC-P 为 144（论文读图 ~150）。", after=2),
-        P("早层：KC-P 仅 3 PE 活跃但权重跨整层 → 12544；YR-P 仅 348（开多播仍非 15.17×）。", after=2),
-        P("Fig. 11 的复用定义 / 分块 Sz 与 fetch 口径未明，无法唯一还原；不硬凑数值。"),
-    ], size=10.5, color=GREY, line=1.26)
-
-    # right — two stacked exhibits + lab2_2 numbers
-    _, ph1 = picture(s, ASSETS / "fig_lab2_pred_vs_measured.png", 7.05, 1.68, w=1.95)
-    caption(s, 7.05, 1.68 + ph1 + 0.05, 1.95, [P("图｜闭式复算 vs 实测周期"), P("（9 配置，log–log）")],
-            size=9, h=0.34)
-    _, ph2 = picture(s, ASSETS / "fig_lab2_pareto.png", 9.20, 1.68, w=3.383)
-    caption(s, 9.20, 1.68 + ph2 + 0.05, 3.383, "图｜面积–周期 Pareto 前沿（8 配置）与每帧 ADP。", size=9, h=0.32)
-    label(s, 7.05, 3.84, 5.533, "LAB2_2 ｜ 白盒闭式交叉核对（非独立预测）")
-    kpi(s, 7.05, 4.10, 1.75, "9/9", [P("逐项解释 9 组实测周期"), P("0% 偏差为构造性")], vsize=30, lsize=9, lh=0.46)
-    kpi(s, 8.90, 4.10, 1.75, "−30.6%", [P("naive 峰值下界平均低估"), P("（−5.26% … −60.0%）")], vsize=30, lsize=9, lh=0.46)
-    kpi(s, 10.75, 4.10, 1.75, "10.04M", [P("OVL 最低 ADP；"), P("最快 TK9 为 14.26M")], vsize=30, lsize=9, lh=0.46)
-    add_text(s, 7.05, 5.14, 5.533, 0.95, [
-        P("白盒闭式由 RTL FSM 语义导出：9/9 周期由 masked lanes / 分组 occupancy + EMIT drain 解释；并行度越高 naive 越低估。", after=3),
-        P("ADP = area × cycles：OVL 303 拍 · 33,151 µm² · slack 0.023 ns；TK9 150 拍 · 95,090 µm² · slack 0.000 ns；Pareto 前沿 8 个配置 → 纯能量偏 TK9，面积感知选 OVL。", after=3),
-        P("固定层 IN 5×6×2 → OUT 5×6（90 输出，1620 MAC）；9 组 RTL / Genus 快照。"),
-    ], size=9.5, color=GREY, line=1.22)
-
-    # bottom statement band
-    rect(s, 0, 6.24, SW, 0.52, fill=INK)
-    add_text(s, ML, 6.37, CW, 0.28,
-             "不硬凑论文数字：复用 2.0× vs 5.8× ｜ filter 0.028× vs 15.17× ｜ 晚层 ±100% vs <11% ｜ 自适应 −13.0% / −12.1% vs −37% / −10%",
-             size=13, color=WHITE)
-    footer(s, 5)
-    notes(s, "和论文逐条对照，趋势方向一致，但早层复用只有激活 2.0 倍、filter 反而 0.028 倍，晚层偏差 ±100%，自适应降幅也小于论文，我们没有硬凑数字。"
-             "右侧 lab2 是另一个问题：白盒闭式由 RTL FSM 语义导出，9/9 周期都能解释，但这是构造性的，不是独立预测。"
-             "naive 下界平均低估 30.6%，面积感知 ADP 最低是 OVL 10.04M，而不是最快的 TK9 14.26M。")
-
-
-# ---------------------------------------------------------------- slide 06 --
 def s06_paper2_review(prs):
     s = new_slide(prs)
     header(s, "05 — PAPER 2 · REVIEW", "Karimi 用多列非精确压缩器造出两级 8×8 近似乘法器")
@@ -118,10 +76,10 @@ def s06_paper2_review(prs):
     # left — core unit with giant KPIs
     label(s, ML, 1.62, 4.05, "01 ｜ 核心单元 · 多列 3,3:2 非精确压缩器")
     add_text(s, ML, 1.92, 4.05, 1.05, "48/128", size=64, color=IKB, font=FONT_LAT, line=1.0)
-    add_text(s, ML, 2.98, 4.05, 0.45, "7 输入 / 128 模式中 48 个出错；ED ∈ {−2, −4}，MEDC 13/16，均低估。",
+    add_text(s, ML, 2.98, 4.05, 0.45, "7 输入 / 128 模式中 48 个出错；非零 ED 为 −2 或 −4，MEDC 13/16，均低估。",
              size=11, color=GREY, line=1.24)
     add_text(s, ML, 3.46, 4.05, 0.68, "0.08125", size=40, color=IKB, font=FONT_LAT, line=1.0)
-    add_text(s, ML, 4.14, 4.05, 0.24, "NEDC 精确匹配；全部低估。", size=11, color=GREY)
+    add_text(s, ML, 4.14, 4.05, 0.24, "NEDC 精确匹配；无过估计。", size=11, color=GREY)
     add_text(s, ML, 4.48, 4.05, 0.65, [
         P("低列 a1–a3（2^k）+ 高列 b1–b3（2^(k+1)）+ Cin；", after=1),
         P("近似归约级以可控误差换延迟 / 面积 / 功耗，", after=1),
@@ -132,11 +90,11 @@ def s06_paper2_review(prs):
         P("Cout = c_b", size=10),
     ], color=INK, line=1.18)
     rule(s, ML, 5.74, 4.05, RULE, 0.75)
-    add_text(s, ML, 5.82, 4.05, 0.2, "7 个派生压缩器（Table 6；全部只低估）", size=10.5, color=INK, bold=True)
+    add_text(s, ML, 5.82, 4.05, 0.2, "7 个派生压缩器（Table 6；无过估计）", size=10.5, color=INK, bold=True)
     add_text(s, ML, 6.04, 4.05, 0.62, [
         P("3,3:2 去 Cin · 3,2:2 去 Cin · 2,3:2 · 2,2:2", after=1),
         P("1,3:2 · 1,2:2 · 1,2:2 去 Cin", after=1),
-        P("8 个 NEDC 全中（0.03125–0.13542）；100% 只低估。"),
+        P("8 个 NEDC 全中（0.03125–0.13542）；未见过估计。"),
     ], size=9.5, color=GREY, line=1.2)
     vrule(s, 5.05, 1.62, 4.98)
 

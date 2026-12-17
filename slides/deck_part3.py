@@ -15,131 +15,38 @@ ASSETS = HERE / "assets"
 
 # ---------------------------------------------------------------- slide 07 --
 def s07_paper2_repro(prs):
-    s = new_slide(prs)
-    header(s, "06 — PAPER 2 · 复现", "压缩器与 RTL 精确，乘法器 MED 偏高 +18.7%")
+    s=new_slide(prs)
+    header(s,"06  /  KARIMI    乘法器复现","错误率接近论文，平均误差距离分别高出 18.7% 和 4.6%",title_size=26)
+    label(s,ML,1.67,5.8,"误差对照（论文表 4）",size=13)
+    rows=[["指标","论文","本次复现","差值"],["D1 ER","66.9%","66.954%","+0.054 pp"],["D2 ER","94.5%","94.446%","−0.054 pp"],["D1 MED","297.9","353.70","+18.7%"],["D2 MED","409.7","428.53","+4.6%"]]
+    table(s,ML,2.08,[1.32,1.07,1.48,1.6],[0.47]*5,rows,size=12.6,head_color=GREY,name="errors")
+    label(s,6.66,1.67,5.9,"相对精确 Dadda 乘法器的变化",size=13)
+    rows=[["设计","延迟","面积","功耗"],["D1 论文","−32.5%","−24.4%","−35.8%"],["D1 复现","−30.5%","−11.4%","−5.8%"],["D2 论文","−36.5%","−52.7%","−60.6%"],["D2 复现","−34.5%","−45.1%","−40.2%"]]
+    table(s,6.66,2.08,[1.56,1.44,1.44,1.46],[0.47]*5,rows,size=12.6,head_color=GREY,name="ppa")
+    add_text(s,ML,4.65,5.48,1.0,"ER 表示错误率，pp 表示百分点。部分积的分配会改变 MED。已搜索的分配中，没有一组能同时匹配两款设计的 ER 和 MED。",size=12.6,color=GREY,line=1.32)
+    add_text(s,6.66,4.65,5.90,1.0,"两组实验中 D2 的延迟、面积和功耗都最低。复现使用 Genus 和 1.2 V 工艺库，论文使用 DC 和 1 V 工艺库，功耗仅比较变化趋势。",size=12.6,color=GREY,line=1.32)
+    rule(s,ML,5.87,CW,RULE)
+    add_text(s,ML,6.08,CW,0.38,"每个设计穷举 65,536 对输入。Xcelium 的 15 个设计、VCS 的 3 个设计均与 Python 模型逐位一致。",size=14,bold=True,color=IKB)
+    add_text(s,ML,6.54,CW,0.3,"15 个设计包括 14 个近似变体和 1 个精确基线。模型与 RTL 一致，仍需单独核对论文数值。",size=12,color=GREY)
+    footer(s,7)
+    notes(s,"压缩器 48/128 种输入出错，NEDC 为 0.08125。错误率只记录是否出错，MED 还反映误差大小。不同部分积分配的 ER 跨度约 5 至 6 个百分点。测试了 8192 种掩码和 9534 种不同的两交换方案，仍有偏差。Genus 使用无向量默认活动度。数据见 Karimi 表 4 与 karimi_mult/results/synth_summary.csv、metrics_all.json。")
 
-    # left — golden-gate table
-    label(s, ML, 1.62, 6.35, "误差黄金门：压缩器精确，乘法器 MED 部分匹配")
-    rows = [
-        [P("检查项", color=GREY), P("论文", color=GREY), P("本复现", color=GREY), P("判定", color=GREY)],
-        ["Table 1/6", "48/128；8 个 NEDC", "完全一致；NEDC 0.08125；全部低估", P("精确", color=IKB, bold=True)],
-        ["D1 / D2 ER", "66.9% / 94.5%", "66.954% / 94.446%", P("数值匹配", color=IKB, bold=True)],
-        ["D1 MED / NED", "297.9 / 4.58e-3", "353.70 / 5.44e-3（+18.7%）", P("不匹配", color=INK, bold=True)],
-        ["D2 MED / NED", "409.7 / 6.30e-3", "428.53 / 6.59e-3（+4.6%）", P("不匹配", color=INK, bold=True)],
-        ["RTL 穷举", "—", [P("65,536 向量：Xcelium 15/15、VCS 3/3 PASS"), P("（15 个 RTL 设计 = 14 近似 + Dadda）")],
-         P("通过", color=IKB, bold=True)],
-    ]
-    table(s, ML, 1.92, [1.02, 1.45, 2.84, 1.04], [0.30, 0.30, 0.30, 0.30, 0.30, 0.46], rows,
-          size=9.5, head_size=9.5, head_color=GREY, line=1.14, pad_l=0.06, pad_r=0.06,
-          name="golden_gate_table")
-
-    # left — sweeps and verdict
-    rule(s, ML, 4.04, 6.35, RULE, 0.75)
-    label(s, ML, 4.14, 6.35, "扫描与断言：趋势全部复现")
-    add_text(s, ML, 4.40, 6.35, 1.35, [
-        P("• PDAEP 最小在 4 个精确部件：3.97（论文 74.43，论文标度）；5 个起回升。", after=3),
-        P("• 第 5 个部件：MED 353.7 → 500.9（+41.6%）；RCA 6→4 格，延迟 1.121 → 0.914 ns。", after=3),
-        P("• 截断 k=1..7：MED 354.1 → 544.5 严格递增；PDAP 10.77 → 2.37 严格递减。", after=3),
-        P("• D2（k=6）：MED 428.5（1.21×D1；论文 1.375×）；PDAP/D1 ≈ 0.371（论文 0.361）。"),
-    ], size=10.5, color=GREY, line=1.26, name="sweeps")
-    rule(s, ML, 5.88, 6.35, RULE, 0.75)
-    add_text(s, ML, 5.98, 6.35, 0.7, [
-        P("结论：压缩器 / RTL / 综合趋势全部复现；Table 4 仅 ER 数值匹配", after=1),
-        P("（分配间跨度 5–6 pp，非强证据），MED 偏高 +18.7% / +4.6%；", after=1),
-        P("本流程 PDAEP 最小移到 k=7，论文选 k=6。"),
-    ], size=10.5, color=INK, line=1.26, name="verdict")
-
-    # right — synthesis ratios table
-    label(s, 7.45, 1.62, 5.133, "Genus GPDK045 综合：相对 Dadda 的比值")
-    rows2 = [
-        [P("设计", color=GREY), P("延迟", color=GREY), P("面积", color=GREY), P("功耗", color=GREY)],
-        [PR([("D1 本复现", {"color": IKB})]), "−30.5%", "−11.4%", "−5.8%"],
-        [PR([("D1 论文", {"color": GREY})]), "−32.5%", "−24.4%", "−35.8%"],
-        [PR([("D2 本复现", {"color": IKB})]), "−34.5%", "−45.1%", "−40.2%"],
-        [PR([("D2 论文", {"color": GREY})]), "−36.5%", "−52.7%", "−60.6%"],
-    ]
-    table(s, 7.45, 1.92, [1.55, 1.20, 1.20, 1.183], [0.30, 0.30, 0.30, 0.30, 0.30], rows2,
-          size=10, head_size=10, head_color=GREY, line=1.16,
-          aligns=[PP_ALIGN.LEFT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT],
-          name="ppa_table")
-    add_text(s, 7.45, 3.76, 5.133, 0.36,
-             "GPDK045 typical 1.2 V vs 论文 DC 45 nm 1 V；排序 D2 < D1 < Dadda 一致，延迟比例接近；"
-             "面积 / 功耗降幅小于论文（无向量默认活动度）。",
-             size=9.5, color=GREY, line=1.24, name="ppa_note")
-
-    # right — sweep figure
-    _, ph = picture(s, ASSETS / "fig8_sweep.png", 7.45, 4.20, w=4.15)
-    caption(s, 7.45, 4.20 + ph + 0.05, 4.30,
-            "图｜Fig. 8(a)–(g) 精确部件扫描复现；Dadda 基线 0 mismatch，RTL 与 Python 黄金逐位一致。",
-            size=9, h=0.32)
-    footer(s, 7)
-    notes(s, "复现结果分两半：压缩器真值表和 RTL 穷举完全对齐，15 个 RTL 设计全部通过，ER 66.954% 和 94.446% 也对上了；但 MED 偏高 18.7% 和 4.6%，只能判定部分匹配。"
-             "右侧综合比值与论文同序，降幅小于论文，主要因为没有向量活动度。"
-             "扫描趋势都复现：PDAEP 最小值在 4 个精确部件，第 5 个部件 MED 跳升 41.6%。")
-
-
-# ---------------------------------------------------------------- slide 08 --
 def s08_paper2_findings(prs):
-    s = new_slide(prs)
-    header(s, "07 — PAPER 2 · 应用与新发现", "误差单边低估：核加权 MED 与图像质量相关性最强")
+    s=new_slide(prs)
+    header(s,"07  /  KARIMI    图像锐化实验","核加权 MED 与图像质量的相关性高于全局 MED",title_size=26)
+    label(s,ML,1.66,5.45,"图像锐化结果（PSNR / SSIM）",size=13)
+    rows=[["设计","论文表 5","本次复现"],["D1","28.29 dB / 0.9469","29.95 dB / 0.9686"],["D2","22.47 dB / 0.8929","24.19 dB / 0.9273"]]
+    table(s,ML,2.08,[0.79,2.26,2.27],[0.49]*3,rows,size=12.2,head_color=GREY,name="image_table")
+    add_text(s,ML,3.82,5.34,0.9,"复现使用 6 张不同的替代图像。两组实验中 D1 的图像质量均优于 D2，绝对数值受图像集影响。",size=13,line=1.35,color=GREY)
+    label(s,6.42,1.66,6.11,"14 个近似变体的平均图像质量",size=13)
+    picture(s,ASSETS/"fig_image_psnr_ssim.png",6.42,2.04,w=6.10)
+    rule(s,ML,5.04,CW,RULE)
+    add_text(s,ML,5.27,2.46,0.86,"−0.824",size=42,bold=True,color=IKB,font=FONT_LAT)
+    add_text(s,3.27,5.34,9.24,0.84,"按高斯核系数加权后，MED 与 PSNR 的 Spearman 相关系数为 −0.824。全局 MED 为 −0.675，错误率为 −0.248。",size=15,line=1.32,bold=True)
+    add_text(s,ML,6.39,CW,0.36,"所有变体的非零误差均为低估。样本量为 14，尚未检验三个相关系数之间的差异是否显著。",size=12.5,color=GREY)
+    footer(s,8)
+    notes(s,"锐化使用 5×5 高斯核。小系数出现频率高，因此按卷积核实际系数加权的误差更贴近本次应用。精确 Dadda 基线不参与相关分析。D1 的 65,536 对输入中有 43,879 对低估，其余精确。把偏置加回后，D1 的 MED 降低，但不补偿直流偏移时 PSNR 从 29.95 降至 21.09 dB。结果来自 karimi_mult/results/image_metrics.json 和 error_pattern_analysis.json。")
 
-    # left — image sharpening table + note
-    label(s, ML, 1.62, 6.85, "图像锐化 ｜ Table 5 对照（6 张互异替代图 384×284）")
-    rows = [
-        [P("方法", color=GREY), P("论文 Table 5", color=GREY), P("本复现（6 互异图）", color=GREY), P("5 图均值*", color=GREY)],
-        [PR([("Design #1", {"color": IKB})]), "28.29 dB / 0.9469", "29.95 dB / 0.9686", "27.92 dB"],
-        [PR([("Design #2", {"color": IKB})]), "22.47 dB / 0.8929", "24.19 dB / 0.9273", "23.36 dB"],
-    ]
-    table(s, ML, 1.92, [1.20, 1.75, 2.25, 1.65], [0.30, 0.34, 0.34], rows,
-          size=10.5, head_size=10, head_color=GREY, line=1.16, pad_l=0.10, pad_r=0.08,
-          name="image_table")
-    add_text(s, ML, 2.98, 6.85, 0.36,
-             "S = I + 1.5(I − B)（5×5 高斯核，和 273）；*去掉 hubble。6 张替代图两两互异："
-             "astronaut / coffee / chelsea / rocket / stereo_motorcycle / hubble_deep_field。",
-             size=9.5, color=GREY, line=1.24, name="sharp_note")
-
-    # left — three numbered findings separated by hairlines
-    blocks = [
-        ("a", "单边低估与常值偏置：14 个近似变体 100% 低估", [
-            P("14 个近似变体（+ 精确 Dadda 参照）100% 只低估；b=median(ED) 附近：", after=1),
-            P("MED 降 D1 −9.6%（353.7→319.7）/ D2 −25.0%，ER 升至 86.5% / 99.7%；", after=1),
-            P("D1 无 DC 补偿 PSNR 29.95→21.09 dB，补偿后无净收益。"),
-        ]),
-        ("b", "核加权 MED 与图像 PSNR 相关性最强（n=14 近似变体）", [
-            P("核加权 MED Spearman −0.824（p=0.0003），强于全局 MED/NED −0.675（p=0.0081）、ER −0.248（p=0.392）、MED_small_0_41 −0.064 与 MaxED +0.586。", after=1),
-            P("D1/D2 在 ≤41 的 MED 差 2.7×，PSNR 29.95 vs 24.19 dB。"),
-        ]),
-        ("c", "PP 分配敏感性：图未规定 A_iB_j→点，MED 无法与 ER 同时复现",
-         "按行序分配 ER 数值匹配 66.95% / 94.45%（分配间跨度 5–6 pp，非强证据）；8192 种掩码下 D1 MED 280–354；"
-         "已实现脚本系统搜索（含 9534 唯一两交换）+ 独立复核均未找到同时匹配 D1+D2 的分配（随机分配下 D2−D1 仅 74.8–79.4，论文 111.8）。"),
-    ]
-    ys = [3.46, 4.50, 5.54]
-    for (letter, head, body), y in zip(blocks, ys):
-        rule(s, ML, y, 6.85, RULE, 0.75)
-        add_text(s, ML, y + 0.06, 0.36, 0.42, letter, size=24, color=IKB, font=FONT_LAT, bold=True, line=1.0)
-        add_text(s, ML + 0.42, y + 0.09, 6.43, 0.26, head, size=12, color=INK, bold=True)
-        add_text(s, ML + 0.42, y + 0.36, 6.43, 0.66, body, size=10.5, color=GREY, line=1.22)
-
-    # right — one exhibit: PSNR / SSIM by variant
-    label(s, 7.95, 1.62, 4.633, "图 ｜ 14 个近似变体 × 6 张互异替代图")
-    _, ph = picture(s, ASSETS / "fig_image_psnr_ssim.png", 7.95, 1.92, w=4.633)
-    caption(s, 7.95, 1.92 + ph + 0.05, 4.633,
-            "图｜14 个近似变体在 6 张互异替代图上的平均 PSNR / SSIM（红 D1、橙 D2；精确 Dadda 参考未画入）。",
-            size=9.5, h=0.36)
-    kpi(s, 7.95, 4.40, 4.633, "−0.824",
-        "核加权 MED 与 PSNR 的 Spearman ρ（n=14，p=0.0003）；全局 MED −0.675 · ER −0.248 · MaxED +0.586。",
-        vsize=60, lsize=11, lh=0.44)
-    rule(s, 7.95, 6.00, 4.633, RULE, 0.75)
-    add_text(s, 7.95, 6.10, 4.633, 0.5,
-             "D2 在 ≤41 的 MED 相对误差 26.3%（D1 为 9.8%）：小操作数误差被高斯核系数放大。",
-             size=10.5, color=GREY, line=1.26)
-    footer(s, 8)
-    notes(s, "应用侧我们换成 6 张两两互异的替代图：D1 29.95 dB、D2 24.19 dB，比论文的 28.29 和 22.47 更好看，但不是同一图像集，只能当趋势。"
-             "三个新发现：14 个近似变体 100% 只低估；核加权 MED 与 PSNR 的 Spearman 相关 −0.824，明显强于全局 MED 和 ER；"
-             "PP 分配不唯一，ER 即便对上了，MED 也无法同时复现，靠 9534 个两交换搜索也没找到。")
-
-
-# ---------------------------------------------------------------- slide 09 --
 def s09_comparison(prs):
     s = new_slide(prs)
     header(s, "08 — 综合对照", "两篇论文对照：结构可复现，数值有边界，评估口径决定结论")
@@ -154,13 +61,13 @@ def s09_comparison(prs):
         ["复现产物", "maestro_lite：Python 模型（无 RTL）；Fig. 4–6、Table 3×5、lab2",
          [P("karimi_mult：Python 黄金模型 + 15 个 RTL 设计"), P("（14 近似 + Dadda）；RTL 仿真、Genus 综合与图像")]],
         ["复现保真度", "结构 Tier-0 精确；数值 / 趋势部分一致（未与官方源码对照）",
-         [P("压缩器 / ER / RTL 精确；Table 4 MED +18.7% / +4.6%；"), P("PPA 仅比比例。")]],
+         [P("压缩器和 RTL 一致，ER 接近；Table 4 MED +18.7% / +4.6%；"), P("PPA 仅比比例。")]],
         ["关键结果与新发现",
          [P("lab2_2 白盒闭式复算（非独立预测）逐项解释 9/9 周期；"),
           P("naive 下界低估 −5.26%~−60.0%；"),
           P("ADP 选 OVL 10.04M vs 最快 TK9 14.26M")],
-         [P("14 个近似变体全部只低估；核加权 MED 与 PSNR 相关最强"),
-          P("（−0.824，p=0.0003）；PP 分配无法同时复现 Table 4")]],
+         [P("14 个近似变体无过估计；核加权 MED 与 PSNR 相关最强"),
+          P("（−0.824，p=0.0003）；所测分配未同时匹配 ER 和 MED")]],
         ["可复现性障碍", "关键函数无闭式；能量常数 / 层形状 / tile 未给；论文内部数字不一致",
          "图-only 网表；PP 映射 / Cin 细节未定义；综合与图像预处理条件缺失"],
     ]
@@ -193,10 +100,10 @@ def s09_comparison(prs):
 # ---------------------------------------------------------------- slide 10 --
 def s10_conclusions(prs):
     s = new_slide(prs)
-    header(s, "09 — 结论与文献 · CONCLUSIONS", "结论：结构可精确复现，数值复现有边界，工具即裁判")
+    header(s, "09 — 结论与文献 · CONCLUSIONS", "两篇论文的关键结构得到验证，部分数值仍有偏差")
     cols = [
         ("01", "结构可精确复现",
-         "MAESTRO Fig. 4/5/6 与 Karimi 压缩器 / ER / RTL 均对齐；MAC 守恒（inv=1.000）与 14 个近似变体 100% 单边低估是最好的实现自检。"),
+         "MAESTRO 的 MAC 总数守恒。Karimi 压缩器的真值表与论文一致，14 个近似变体均未出现过估计。"),
         ("02", "数值复现有边界", [
             P("公式、常数、PP 连线、综合条件缺失时，只能诚实报告趋势与差异：", after=1),
             P("复用 2.0× vs 5.8×、filter 0.028× vs 15.17×、", after=1),
@@ -204,7 +111,7 @@ def s10_conclusions(prs):
         ]),
         ("03", "误差图样与口径决定结论", [
             P("核加权 MED 与 PSNR 的 Spearman −0.824（p=0.0003）最强，优于全局 MED −0.675、ER −0.248；", after=1),
-            P("ADP 选 OVL（10.04M）而非最快 TK9（14.26M）；偏置修正无免费午餐（29.95 → 21.09 dB）。"),
+            P("ADP 选 OVL（10.04M）而非最快 TK9（14.26M）；未补偿直流偏移时 PSNR 下降（29.95 → 21.09 dB）。"),
         ]),
     ]
     for (num, head, body), x in zip(cols, [ML, 4.78, 8.81]):

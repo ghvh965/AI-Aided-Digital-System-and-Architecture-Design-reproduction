@@ -6,7 +6,7 @@
       "wrong_patterns": "48/128",
       "wrong_fraction": 0.375,
       "mean_abs_ED": "104/128 = 13/16 = 0.8125",
-      "max_error": 10,
+      "normalization_denominator": 10, "max_observed_abs_ED": 4,
       "NEDC": "13/160 = 0.08125",
       "all_errors_underestimates": true,
       "ED_values": {
